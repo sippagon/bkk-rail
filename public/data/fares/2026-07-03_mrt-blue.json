@@ -1,0 +1,37 @@
+{
+  "id": "mrt-blue-2026-07",
+  "name": {
+    "en": "MRT Blue Line fares",
+    "th": "ค่าโดยสารรถไฟฟ้าสายสีน้ำเงิน"
+  },
+  "effectiveFrom": "2026-07-03",
+  "effectiveTo": "2028-07-03",
+  "source": "Royal Gazette regulation of 26 May 2026, via https://www.thaipbs.or.th/verify/en/content/13302",
+  "riderTypes": [
+    "standard"
+  ],
+  "products": [
+    {
+      "fareGroup": "mrt-blue",
+      "rule": {
+        "type": "stationCountTable",
+        "table": [
+          17,
+          17,
+          20,
+          22,
+          25,
+          27,
+          29,
+          32,
+          34,
+          37,
+          39,
+          42,
+          44
+        ],
+        "maxFare": 44
+      }
+    }
+  ]
+}

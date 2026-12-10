@@ -1,4 +1,4 @@
-import type { Network } from "../data/schema";
+import type { Line, Network } from "../data/schema";
 
 export type Edge =
   | { kind: "ride"; to: string; lineId: string; minutes: number }
@@ -7,6 +7,18 @@ export type Edge =
 export type Graph = { adj: Map<string, Edge[]>; transferPenalty: number };
 
 export const DEFAULT_TRANSFER_PENALTY = 4;
+
+/** Neighbouring station pairs on a line: the main list plus any branch or loop-closing paths. */
+export function lineSegments(line: Line): [string, string][] {
+  const pairs: [string, string][] = [];
+  for (const path of [line.stations, ...line.extraPaths]) {
+    for (let i = 0; i < path.length - 1; i++) pairs.push([path[i]!, path[i + 1]!]);
+  }
+  return pairs;
+}
+
+/** Value for the pair "A-B" in either direction from a per-segment map. */
+export const pairValue = (map: Record<string, number>, a: string, b: string): number | undefined => map[`${a}-${b}`] ?? map[`${b}-${a}`];
 
 /** node = station; ride edges between neighbours on a line (both ways); transfer edges from `transfers`. */
 export function buildGraph(network: Network, transferPenalty = DEFAULT_TRANSFER_PENALTY): Graph {
@@ -19,10 +31,8 @@ export function buildGraph(network: Network, transferPenalty = DEFAULT_TRANSFER_
   for (const s of network.stations) adj.set(s.id, []);
 
   for (const line of network.lines) {
-    for (let i = 0; i < line.stations.length - 1; i++) {
-      const a = line.stations[i]!;
-      const b = line.stations[i + 1]!;
-      const minutes = line.segmentMinutes[`${a}-${b}`] ?? line.segmentMinutes[`${b}-${a}`] ?? line.avgMinutesBetweenStations;
+    for (const [a, b] of lineSegments(line)) {
+      const minutes = pairValue(line.segmentMinutes, a, b) ?? line.avgMinutesBetweenStations;
       add(a, { kind: "ride", to: b, lineId: line.id, minutes });
       add(b, { kind: "ride", to: a, lineId: line.id, minutes });
     }

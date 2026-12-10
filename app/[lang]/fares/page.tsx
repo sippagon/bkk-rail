@@ -36,7 +36,7 @@ export default async function FaresPage({ params }: Props) {
               ? t("seo.periodTo", { from: formatDate(f.effectiveFrom, lang), to: formatDate(f.effectiveTo, lang) })
               : t("seo.period", { from: formatDate(f.effectiveFrom, lang) })}
           </h2>
-          {f.placeholder && <p className="text-sm text-[#E5A84B]">{t("fare.placeholder")}</p>}
+          {f.placeholder && <p className="text-sm text-warn">{t("fare.placeholder")}</p>}
           <ul className="flex flex-col gap-1 text-sm text-fg-2">
             {f.products.map((p) => (
               <li key={p.fareGroup}>

@@ -650,3 +650,25 @@ Later (optional): a simple admin page or a Google Sheet that exports to the same
 8. App name ("BKK Rail" is a placeholder) and **domain**.
 9. Initial list of popular routes for `seo-routes.json` (airports, major interchanges, tourist spots).
 10. Short hand-written intro text (EN + TH) for the home page, airport stations and guide pages.
+
+---
+
+## 14. Implementation notes (10 Dec 2026)
+
+Where the build differs from this spec, and why.
+
+| Spec | Built | Why |
+|---|---|---|
+| §8 ISR or static export | Static export (`output: "export"`), full rebuild on data change | Hosting not decided; works on any static host incl. Vercel |
+| §9.2 `/` redirects by Accept-Language (302) | `/` picks `/en/` or `/th/` in the browser from `navigator.language`, with plain links as fallback | No server with a static export |
+| §4.3 Siam as one station with `lineIds` | One station per line (`CEN-SUK`, `CEN-SIL`); every interchange is a `complex` + `transfers` | One convention for all interchanges, simpler graph |
+| §4.3 branches as separate lines | `extraPaths` on a line: Pink Line branch (PK10→MT01→MT02) and the MRT Blue loop closure (BL02→BL01) | Keeps one line per colour; the graph adds the extra track |
+| §4.7 rule types | Added `perKm` (SRT Red Lines: 12 + 1.50 × track km, km rounded up) and `coreExtension` (BTS core + extensions, capped at 65). Rider discounts have a `rounding` option (`halfDown` matches SRT student/senior prices) | Needed to express the real fare rules |
+| §4.7 fare files per period | One file per operator. Government schemes (20-baht flat fare, 2027 17–45 baht cap) are left out | Product decision: standard fares only, no temporary schemes |
+| §4.5 diagram hand-authored | Ends, interchanges and bends are hand-placed in `scripts/diagram-anchors.json`; `npm run build-diagram` spaces the other stations and checks the angles | Hand-drawn look without placing 195 stations by hand |
+| §7.1 basemap | OpenFreeMap vector styles (dark / positron), no API key | Free, OSM-based, no paid provider |
+| §3.1 dark theme only | Dark and light theme, switch in the header | Requested after review |
+| §5 tie-break by fare | Every platform pair of the origin/destination places is routed; ties are ranked by changes, then fare | Keeps the router independent of the fare engine |
+| Student/senior fares | Only BTS and SRT Red Lines have rules in the data. Other lines show "Fare not available" for those riders instead of a guess | No sourced rules yet |
+
+Still open: real per-station tables for BTS, Purple, Yellow and Pink; student/senior rules for MRT, monorails, ARL and Gold; PWA/offline, CI and Lighthouse (Phase 8); domain and hosting.

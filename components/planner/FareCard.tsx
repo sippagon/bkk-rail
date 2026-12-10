@@ -76,7 +76,7 @@ export function FareCard({ index, lang, fare, payments, methods, rider, date, on
       {fare.requirements.length > 0 && (
         <p className="text-xs text-muted">{t("needs", { items: joinList(fare.requirements.map((r) => tr(r, lang)), lang) })}</p>
       )}
-      {fare.scheme.some((s) => s.placeholder) && <p className="text-xs text-[#E5A84B]">{t("placeholder")}</p>}
+      {fare.scheme.some((s) => s.placeholder) && <p className="text-xs text-warn">{t("placeholder")}</p>}
       {fare.scheme.map((s) => s.note && <p key={s.id} className="text-xs text-muted">{tr(s.note, lang)}</p>)}
       <PayWith index={index} lang={lang} payments={payments} methods={methods} />
     </section>
@@ -95,7 +95,7 @@ export function PayWith({ index, lang, payments, methods }: { index: NetworkInde
 
   return (
     <div className="flex gap-2.5 rounded-input bg-note p-3 text-[13px] leading-[1.45] text-fg-2">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FAFAFA" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="mt-px shrink-0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="mt-px shrink-0 text-fg">
         <rect x="2" y="5" width="20" height="14" rx="2" />
         <path d="M2 10h20" />
       </svg>

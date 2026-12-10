@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { IBM_Plex_Sans_Thai } from "next/font/google";
 import { isLocale, routing } from "@/i18n/routing";
+import { themeInitScript } from "@/lib/theme";
 import { SITE_URL } from "@/lib/seo";
 import "../globals.css";
 
@@ -32,7 +33,10 @@ export default async function LangLayout({ children, params }: Props) {
   setRequestLocale(lang);
 
   return (
-    <html lang={lang} className={plexThai.variable}>
+    <html lang={lang} className={plexThai.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-screen bg-app font-sans text-fg antialiased">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>

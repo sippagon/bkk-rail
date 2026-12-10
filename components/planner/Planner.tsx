@@ -10,6 +10,7 @@ import { buildSearchIndex, searchPlaces } from "@/lib/search";
 import { usePlanner } from "@/lib/store";
 import { computeTrip, makeContext, type RailContext } from "@/lib/trip";
 import { MapPanel } from "../map/MapPanel";
+import { ThemeToggle } from "../ThemeToggle";
 import { FareCard } from "./FareCard";
 import { RiderToggle } from "./RiderToggle";
 import { StationSearch } from "./StationSearch";
@@ -113,17 +114,19 @@ export function Planner({ lang, children }: { lang: Lang; children?: ReactNode }
         <span aria-hidden="true" className="mx-auto h-1 w-10 rounded bg-chip lg:hidden" />
         <header className={`items-center gap-2.5 ${onRoute ? "hidden lg:flex" : "flex"}`}>
           <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-[9px] bg-fg">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" strokeWidth="2.2" strokeLinecap="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-app)" strokeWidth="2.2" strokeLinecap="round">
               <rect x="5" y="3" width="14" height="14" rx="3" />
               <path d="M8 21l2-4M16 21l-2-4M5 11h14" />
             </svg>
           </span>
           <h1 className="text-xl font-bold tracking-[-0.01em]">{t("app.name")}</h1>
+          <span className="ml-auto" />
+          <ThemeToggle labels={{ toLight: t("theme.toLight"), toDark: t("theme.toDark") }} />
           <Link
             href={`/${other}/${query}`}
             hrefLang={other}
             aria-label={t("lang.switchLabel")}
-            className="ml-auto flex h-11 items-center rounded-lg border border-border px-3 text-[13px] text-muted lg:h-8"
+            className="flex h-11 items-center rounded-lg border border-border px-3 text-[13px] text-muted lg:h-8"
           >
             {lang === "en" ? "ไทย / EN" : "EN / ไทย"}
           </Link>

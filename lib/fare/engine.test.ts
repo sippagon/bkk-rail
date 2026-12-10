@@ -7,7 +7,7 @@ import { priceSegment } from "./rules";
 // ---- tiny synthetic network: line a (a0..a9, group "ga"), line b (b0..b5, group "ga"), line c (c0..c5, group "gc")
 const mkLine = (id: string, n: number, fareGroup: string): Line => ({
   id, operatorId: "o", name: { en: id, th: id }, shortName: { en: id, th: id }, color: "#000000", textColor: "#FFFFFF",
-  stations: Array.from({ length: n }, (_, i) => `${id}${i}`), avgMinutesBetweenStations: 2, segmentMinutes: {}, fareGroup,
+  stations: Array.from({ length: n }, (_, i) => `${id}${i}`), extraPaths: [], avgMinutesBetweenStations: 2, segmentMinutes: {}, segmentKm: {}, fareGroup,
 });
 const lines = [mkLine("a", 10, "ga"), mkLine("b", 6, "ga"), mkLine("c", 6, "gc")];
 const stations = new Map<string, Station>(
@@ -41,42 +41,62 @@ const scheme = (over: Partial<FareScheme> = {}): FareScheme => ({
 const data = (...fares: FareScheme[]): FareData => ({ fares, lines: new Map(lines.map((l) => [l.id, l])), stations });
 
 describe("rule types", () => {
-  const trip = (n: number) => ({ from: "a0", to: `a${n}`, stationsTravelled: n, stationIds: Array.from({ length: n + 1 }, (_, i) => `a${i}`) });
+  const trip = (n: number) => ({ from: "a0", to: `a${n}`, stationsTravelled: n, stationIds: Array.from({ length: n + 1 }, (_, i) => `a${i}`), km: n * 1.08 });
 
   it("flat", () => {
-    expect(priceSegment({ type: "flat", amount: 15 }, trip(3), stations)).toBe(15);
+    expect(priceSegment({ type: "flat", amount: 15 }, trip(3))).toBe(15);
   });
 
   it("stationCountTable: 0 stations, normal, beyond table length, maxFare", () => {
     const rule: FareRule = { type: "stationCountTable", table: [10, 15, 20, 25, 30], maxFare: 28 };
-    expect(priceSegment(rule, trip(0), stations)).toBe(10);
-    expect(priceSegment(rule, trip(2), stations)).toBe(20);
-    expect(priceSegment(rule, trip(9), stations)).toBe(28); // clamps to 30, then max 28
-    expect(priceSegment({ type: "stationCountTable", table: [10, 15] }, trip(9), stations)).toBe(15);
+    expect(priceSegment(rule, trip(0))).toBe(10);
+    expect(priceSegment(rule, trip(2))).toBe(20);
+    expect(priceSegment(rule, trip(9))).toBe(28); // clamps to 30, then max 28
+    expect(priceSegment({ type: "stationCountTable", table: [10, 15] }, trip(9))).toBe(15);
   });
 
   it("odMatrix: symmetric by default, directional when set, missing pair = null", () => {
     const rule: FareRule = { type: "odMatrix", matrix: { "a0-a3": 33 } };
-    expect(priceSegment(rule, trip(3), stations)).toBe(33);
-    expect(priceSegment(rule, { ...trip(3), from: "a3", to: "a0" }, stations)).toBe(33);
-    expect(priceSegment({ ...rule, directional: true }, { ...trip(3), from: "a3", to: "a0" }, stations)).toBeNull();
-    expect(priceSegment(rule, trip(4), stations)).toBeNull();
+    expect(priceSegment(rule, trip(3))).toBe(33);
+    expect(priceSegment(rule, { ...trip(3), from: "a3", to: "a0" })).toBe(33);
+    expect(priceSegment({ ...rule, directional: true }, { ...trip(3), from: "a3", to: "a0" })).toBeNull();
+    expect(priceSegment(rule, trip(4))).toBeNull();
   });
 
   it("distanceTable: picks the first band that covers the km, last band beyond", () => {
     // 0.01° lng at 13.7°N ≈ 1.08 km per station
     const rule: FareRule = { type: "distanceTable", bands: [{ upToKm: 2, fare: 16 }, { upToKm: 5, fare: 25 }] };
-    expect(priceSegment(rule, trip(1), stations)).toBe(16);
-    expect(priceSegment(rule, trip(3), stations)).toBe(25);
-    expect(priceSegment(rule, trip(9), stations)).toBe(25);
+    expect(priceSegment(rule, trip(1))).toBe(16);
+    expect(priceSegment(rule, trip(3))).toBe(25);
+    expect(priceSegment(rule, trip(9))).toBe(25);
   });
 
   it("zoneTable: zones crossed, clamped, missing zone = null", () => {
     const rule: FareRule = { type: "zoneTable", stationZone: { a0: 1, a3: 2, a9: 4 }, table: [15, 20] };
-    expect(priceSegment(rule, { ...trip(0), to: "a0" }, stations)).toBe(15);
-    expect(priceSegment(rule, trip(3), stations)).toBe(20);
-    expect(priceSegment(rule, trip(9), stations)).toBe(20);
-    expect(priceSegment(rule, trip(4), stations)).toBeNull();
+    expect(priceSegment(rule, { ...trip(0), to: "a0" })).toBe(15);
+    expect(priceSegment(rule, trip(3))).toBe(20);
+    expect(priceSegment(rule, trip(9))).toBe(20);
+    expect(priceSegment(rule, trip(4))).toBeNull();
+  });
+
+  it("perKm: base + per km, rounded, kept between min and max; unknown km = null", () => {
+    const rule: FareRule = { type: "perKm", base: 12, perKm: 1.5, min: 12, max: 42, roundKmUp: false, rounding: "round" };
+    expect(priceSegment(rule, { ...trip(0), km: 0 })).toBe(12);
+    expect(priceSegment(rule, { ...trip(3), km: 15.3 })).toBe(35); // 12 + 22.95
+    // SRT Red: km rounded up first: 14.47 km → 15 km → 12 + 22.5 = 34.5 → 35 (official Krung Thep Aphiwat–Taling Chan)
+    expect(priceSegment({ ...rule, roundKmUp: true }, { ...trip(3), km: 14.47 })).toBe(35);
+    expect(priceSegment(rule, { ...trip(9), km: 30 })).toBe(42);
+    expect(priceSegment(rule, { ...trip(3), km: null })).toBeNull();
+  });
+
+  it("coreExtension: core and extension priced separately, summed, capped", () => {
+    // core = a0..a4, extension = a5..a9
+    const rule: FareRule = { type: "coreExtension", coreStations: ["a0", "a1", "a2", "a3", "a4"], core: [17, 17, 25, 28, 32], extension: [17, 17, 20, 23, 26, 29], max: 50 };
+    expect(priceSegment(rule, trip(2))).toBe(25); // core only
+    const ext = (from: number, to: number) => ({ from: `a${from}`, to: `a${to}`, stationsTravelled: to - from, stationIds: Array.from({ length: to - from + 1 }, (_, i) => `a${from + i}`), km: null });
+    expect(priceSegment(rule, ext(5, 8))).toBe(23); // extension only, 3 stations
+    expect(priceSegment(rule, ext(2, 6))).toBe(25 + 20); // 2 core + 2 extension (a4→a5 counts as extension)
+    expect(priceSegment(rule, ext(0, 9))).toBe(50); // 32 + 29 = 61, capped
   });
 });
 
@@ -112,15 +132,32 @@ describe("calculateFare", () => {
     ["fixed", 12, 12],
     ["free", 0, 0],
   ] as const)("rider adjustment %s", (type, value, expected) => {
-    const s = scheme({ riderAdjustments: { senior: [{ fareGroups: ["*"], type, value, requires: { en: "Senior card", th: "บัตรผู้สูงอายุ" } }] } });
+    const s = scheme({ riderAdjustments: { senior: [{ fareGroups: ["*"], type, value, rounding: "round", requires: { en: "Senior card", th: "บัตรผู้สูงอายุ" } }] } });
     const r = calculateFare(route([leg("a", 0, 2)]), "senior", "2026-12-10", data(s));
     expect(r.total).toBe(expected);
     expect(r.adjustments).toEqual([{ label: expect.objectContaining({ en: "Senior discount" }), amount: expected - 20 }]);
     expect(r.requirements).toEqual([{ en: "Senior card", th: "บัตรผู้สูงอายุ" }]);
   });
 
+  it("halfDown rounding matches SRT student and senior prices", () => {
+    // official: adult 42/35/12 → student 38/31/11, senior 21/17/6
+    const s = scheme({
+      products: [{ fareGroup: "ga", rule: { type: "flat", amount: 35 } }],
+      riderAdjustments: {
+        student: [{ fareGroups: ["*"], type: "percentOff", value: 10, rounding: "halfDown" }],
+        senior: [{ fareGroups: ["*"], type: "percentOff", value: 50, rounding: "halfDown" }],
+      },
+    });
+    const rt = route([leg("a", 0, 2)]);
+    expect(calculateFare(rt, "student", "2026-12-10", data(s)).total).toBe(31);
+    expect(calculateFare(rt, "senior", "2026-12-10", data(s)).total).toBe(17);
+    const s42 = { ...s, products: [{ fareGroup: "ga", rule: { type: "flat" as const, amount: 42 } }] };
+    expect(calculateFare(rt, "student", "2026-12-10", data(s42)).total).toBe(38);
+    expect(calculateFare(rt, "senior", "2026-12-10", data(s42)).total).toBe(21);
+  });
+
   it("rider adjustment only for its fare groups and its rider type", () => {
-    const s = scheme({ riderAdjustments: { student: [{ fareGroups: ["gc"], type: "percentOff", value: 50 }] } });
+    const s = scheme({ riderAdjustments: { student: [{ fareGroups: ["gc"], type: "percentOff", value: 50, rounding: "round" }] } });
     const two = route([leg("a", 0, 2), leg("c", 0, 1)]);
     expect(calculateFare(two, "student", "2026-12-10", data(s)).total).toBe(20 + 10);
     expect(calculateFare(two, "standard", "2026-12-10", data(s)).total).toBe(40);

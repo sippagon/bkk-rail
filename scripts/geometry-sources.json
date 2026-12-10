@@ -1,10 +1,16 @@
 {
-  "comment": "OSM route relations per line, matched by name (regex, case-insensitive). The first matching relation is used, then clipped to the line's first and last station.",
+  "comment": "OSM route relations per line (one direction each). Extra relations become extra parts (branches). clip=false keeps the whole relation (loops). Relation ids from an Overpass export of Bangkok, Dec 2026.",
   "bbox": [13.55, 100.3, 14.1, 100.95],
   "lines": {
-    "bts-sukhumvit": { "name": "Sukhumvit", "route": "light_rail|subway|train" },
-    "bts-silom": { "name": "Silom", "route": "light_rail|subway|train" },
-    "mrt-blue": { "name": "Blue|สีน้ำเงิน", "route": "subway|light_rail|train" },
-    "arl": { "name": "Airport Rail Link|Airport Link|แอร์พอร์ต", "route": "train|light_rail|subway" }
+    "bts-sukhumvit": { "relations": [444651] },
+    "bts-silom": { "relations": [2067854] },
+    "bts-gold": { "relations": [11681439] },
+    "mrt-blue": { "relations": [444659], "clip": false },
+    "mrt-purple": { "relations": [6988563] },
+    "mrt-yellow": { "relations": [15806897] },
+    "mrt-pink": { "relations": [16740886, 19149752] },
+    "arl": { "relations": [2148241] },
+    "srt-dark-red": { "relations": [13058384] },
+    "srt-light-red": { "relations": [13178788] }
   }
 }

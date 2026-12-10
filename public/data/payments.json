@@ -41,14 +41,41 @@
     {
       "lineIds": [
         "bts-sukhumvit",
-        "bts-silom"
+        "bts-silom",
+        "bts-gold"
       ],
       "methods": [
         "cash",
         "rabbit"
       ],
-      "effectiveFrom": "2026-01-01",
-      "source": "TO VERIFY: https://www.bts.co.th/"
+      "effectiveFrom": "2020-12-16",
+      "source": "https://asiaroamer.com/en/bangkok/bangkok-bts-mrt-guide/ (checked 16 Oct 2026: no bank cards at BTS gates)"
+    },
+    {
+      "lineIds": [
+        "mrt-blue",
+        "mrt-purple"
+      ],
+      "methods": [
+        "cash",
+        "emv",
+        "mangmoom"
+      ],
+      "effectiveFrom": "2026-06-01",
+      "source": "https://www.nationthailand.com/news/general/40066666 (old MRT cards end 1 Jun 2026; tokens replaced by QR tickets from 1 Jan 2027)"
+    },
+    {
+      "lineIds": [
+        "mrt-yellow",
+        "mrt-pink"
+      ],
+      "methods": [
+        "cash",
+        "rabbit",
+        "emv"
+      ],
+      "effectiveFrom": "2024-01-07",
+      "source": "https://mapa-metro.com/en/thailand/bangkok/bangkok-skytrain-mrt-map.htm (Rabbit on Yellow; Pink assumed the same operator group, to confirm)"
     },
     {
       "lineIds": [
@@ -59,19 +86,19 @@
         "emv"
       ],
       "effectiveFrom": "2025-11-08",
-      "source": "TO VERIFY: https://www.srtet.co.th/"
+      "source": "https://thethaiger.com/news/bangkok/airport-rail-link-adds-tap-to-pay-by-phone-from-december-1"
     },
     {
       "lineIds": [
-        "mrt-blue"
+        "srt-dark-red",
+        "srt-light-red"
       ],
       "methods": [
         "cash",
-        "emv",
-        "mangmoom"
+        "emv"
       ],
-      "effectiveFrom": "2026-06-01",
-      "source": "TO VERIFY: https://metro.bemplc.co.th/"
+      "effectiveFrom": "2023-01-01",
+      "source": "https://www.srtet.co.th/en (contactless bank cards accepted; Rabbit and Mangmoom not confirmed)"
     }
   ]
 }

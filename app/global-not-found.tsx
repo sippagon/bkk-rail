@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = { title: "Page not found | BKK Rail", robots: { index: false } };
@@ -8,7 +9,10 @@ export const metadata: Metadata = { title: "Page not found | BKK Rail", robots: 
 // The form sends free text to the planner, which searches stations for it.
 export default function GlobalNotFound() {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="flex min-h-dvh items-center justify-center bg-app p-6 font-sans text-fg">
         <main className="flex w-full max-w-md flex-col gap-5 rounded-card border border-border bg-panel p-6">
           <h1 className="text-2xl font-bold">

@@ -6,7 +6,7 @@ import { LineBadge } from "@/components/LineBadge";
 import { DiagramSvg } from "@/components/map/DiagramSvg";
 import { Breadcrumbs, card, h2, link, Shell } from "@/components/seo/Shell";
 import { getContext } from "@/lib/data/readLocal";
-import { lineSlug } from "@/lib/data/places";
+import { lineSlug, lineStationIds } from "@/lib/data/places";
 import { bangkokDate, isActiveOn } from "@/lib/date";
 import { describeRule } from "@/lib/fare/describe";
 import { acceptedMethods } from "@/lib/fare/payments";
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { line } = await load(slug);
   const t = await getTranslations({ locale: lang, namespace: "seo" });
   const name = tr(line.name, lang);
-  return pageMeta(lang, `line/${slug}/`, t("lineTitle", { name }), t("lineDesc", { name, count: line.stations.length }));
+  return pageMeta(lang, `line/${slug}/`, t("lineTitle", { name }), t("lineDesc", { name, count: lineStationIds(line).length }));
 }
 
 export default async function LinePage({ params }: Props) {
@@ -72,7 +72,7 @@ export default async function LinePage({ params }: Props) {
       <section className={card} aria-labelledby="list">
         <h2 id="list" className={h2}>{t("seo.stationList")}</h2>
         <ol className="flex flex-col">
-          {line.stations.map((id) => {
+          {lineStationIds(line).map((id) => {
             const s = index.station.get(id)!;
             const place = index.placeOfStation.get(id)!;
             const others = place.stationIds.filter((x) => x !== id).map((x) => index.station.get(x)!);
@@ -107,7 +107,7 @@ export default async function LinePage({ params }: Props) {
             return (
               <li key={f.id}>
                 <b className="text-fg">{period}</b> · {describeRule(p.rule, lang)}
-                {f.placeholder && <span className="text-[#E5A84B]"> · {t("fare.placeholder")}</span>}
+                {f.placeholder && <span className="text-warn"> · {t("fare.placeholder")}</span>}
               </li>
             );
           })}

@@ -15,7 +15,8 @@
     "build-geometry": "tsx scripts/build-geometry.ts",
     "predev": "node scripts/copy-vendor.mjs",
     "prebuild": "node scripts/copy-vendor.mjs",
-    "check-seo": "node scripts/check-seo.mjs"
+    "check-seo": "node scripts/check-seo.mjs",
+    "build-diagram": "tsx scripts/build-diagram.ts"
   },
   "dependencies": {
     "maplibre-gl": "^6.21.0",

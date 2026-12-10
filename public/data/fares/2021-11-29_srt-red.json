@@ -1,0 +1,67 @@
+{
+  "id": "srt-red",
+  "name": {
+    "en": "SRT Red Line fares",
+    "th": "ค่าโดยสารรถไฟชานเมืองสายสีแดง"
+  },
+  "effectiveFrom": "2021-11-29",
+  "effectiveTo": null,
+  "source": "https://www.srtet.co.th/en/fare-timetable (1.50 baht per km; 12 baht minimum; Krung Thep Aphiwat–Rangsit 42/38/21, Krung Thep Aphiwat–Taling Chan 35/31/17). Formula 12 + 1.50 × km (km rounded up) and the student/senior rounding were fitted to those official prices.",
+  "riderTypes": [
+    "standard",
+    "student",
+    "senior"
+  ],
+  "products": [
+    {
+      "fareGroup": "srt-red",
+      "rule": {
+        "type": "perKm",
+        "base": 12,
+        "perKm": 1.5,
+        "min": 12,
+        "max": 42,
+        "roundKmUp": true,
+        "rounding": "round"
+      }
+    }
+  ],
+  "riderAdjustments": {
+    "student": [
+      {
+        "fareGroups": [
+          "srt-red"
+        ],
+        "type": "percentOff",
+        "value": 10,
+        "rounding": "halfDown",
+        "requires": {
+          "en": "Student card or student ID",
+          "th": "บัตรนักเรียน/นักศึกษา"
+        }
+      }
+    ],
+    "senior": [
+      {
+        "fareGroups": [
+          "srt-red"
+        ],
+        "type": "percentOff",
+        "value": 50,
+        "rounding": "halfDown",
+        "requires": {
+          "en": "Senior card or Thai ID (60+)",
+          "th": "บัตรผู้สูงอายุหรือบัตรประชาชน (60 ปีขึ้นไป)"
+        }
+      }
+    ]
+  },
+  "tripRules": [
+    {
+      "type": "noEntryFeeOnTransfer",
+      "fareGroups": [
+        "srt-red"
+      ]
+    }
+  ]
+}

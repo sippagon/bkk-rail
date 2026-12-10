@@ -1,0 +1,38 @@
+{
+  "id": "mrt-pink",
+  "name": {
+    "en": "MRT Pink Line fares",
+    "th": "ค่าโดยสารรถไฟฟ้าสายสีชมพู"
+  },
+  "effectiveFrom": "2024-01-07",
+  "effectiveTo": null,
+  "source": "Range 15–45 and partial steps: https://www.prachachat.net/general/news-1492178 · remaining steps estimated · Muang Thong Thani branch priced with the same table",
+  "placeholder": true,
+  "riderTypes": [
+    "standard"
+  ],
+  "products": [
+    {
+      "fareGroup": "mrt-pink",
+      "rule": {
+        "type": "stationCountTable",
+        "table": [
+          15,
+          15,
+          19,
+          22,
+          25,
+          28,
+          31,
+          34,
+          39,
+          42,
+          43,
+          44,
+          45
+        ],
+        "maxFare": 45
+      }
+    }
+  ]
+}

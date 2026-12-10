@@ -144,7 +144,7 @@ export default async function RoutePage({ params }: Props) {
           </tbody>
         </table>
         {requirements.length > 0 && <p className="text-xs text-muted">{t("fare.needs", { items: joinList(requirements, lang) })}</p>}
-        {placeholder && <p className="text-xs text-[#E5A84B]">{t("fare.placeholder")}</p>}
+        {placeholder && <p className="text-xs text-warn">{t("fare.placeholder")}</p>}
       </section>
 
       <section className={card} aria-labelledby="pay">

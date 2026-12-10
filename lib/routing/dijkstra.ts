@@ -80,7 +80,9 @@ function toRoute(steps: Step[], weight: number): Route {
       leg = null;
     }
   }
-  const minutes = legs.reduce((a, l) => a + l.minutes, 0) + transfers.reduce((a, t) => a + t.walkMinutes, 0);
+  // Times are estimates: whole minutes for display (the total is rounded once, from the unrounded sum).
+  const minutes = Math.round(legs.reduce((a, l) => a + l.minutes, 0) + transfers.reduce((a, t) => a + t.walkMinutes, 0));
+  for (const l of legs) l.minutes = Math.max(1, Math.round(l.minutes));
   return {
     legs,
     transfers,

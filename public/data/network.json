@@ -10,22 +10,36 @@
     {
       "id": "mrt",
       "name": {
-        "en": "MRT",
-        "th": "รถไฟฟ้ามหานคร"
+        "en": "MRT (BEM)",
+        "th": "รถไฟฟ้ามหานคร (BEM)"
+      }
+    },
+    {
+      "id": "ebm",
+      "name": {
+        "en": "MRT Yellow Line (Eastern Bangkok Monorail)",
+        "th": "รถไฟฟ้าสายสีเหลือง (อีสเทิร์น บางกอก โมโนเรล)"
+      }
+    },
+    {
+      "id": "nbm",
+      "name": {
+        "en": "MRT Pink Line (Northern Bangkok Monorail)",
+        "th": "รถไฟฟ้าสายสีชมพู (นอร์ทเทิร์น บางกอก โมโนเรล)"
       }
     },
     {
       "id": "arl",
       "name": {
-        "en": "Airport Rail Link",
-        "th": "แอร์พอร์ต เรล ลิงก์"
+        "en": "Airport Rail Link (Asia Era One)",
+        "th": "แอร์พอร์ต เรล ลิงก์ (เอเชีย เอรา วัน)"
       }
     },
     {
       "id": "srt",
       "name": {
-        "en": "SRT Red Lines",
-        "th": "รถไฟชานเมืองสายสีแดง"
+        "en": "SRT Red Lines (SRTET)",
+        "th": "รถไฟชานเมืองสายสีแดง (รฟฟท.)"
       }
     }
   ],
@@ -44,6 +58,22 @@
       "color": "#7CC242",
       "textColor": "#0A0A0A",
       "stations": [
+        "N24",
+        "N23",
+        "N22",
+        "N21",
+        "N20",
+        "N19",
+        "N18",
+        "N17",
+        "N16",
+        "N15",
+        "N14",
+        "N13",
+        "N12",
+        "N11",
+        "N10",
+        "N9",
         "N8",
         "N7",
         "N5",
@@ -60,10 +90,73 @@
         "E6",
         "E7",
         "E8",
-        "E9"
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E22",
+        "E23"
       ],
+      "extraPaths": [],
       "avgMinutesBetweenStations": 2,
       "segmentMinutes": {},
+      "segmentKm": {
+        "N24-N23": 2.477,
+        "N23-N22": 0.901,
+        "N22-N21": 0.931,
+        "N21-N20": 1.807,
+        "N20-N19": 1.046,
+        "N19-N18": 0.769,
+        "N18-N17": 0.909,
+        "N17-N16": 0.999,
+        "N16-N15": 1.477,
+        "N15-N14": 0.732,
+        "N14-N13": 1.026,
+        "N13-N12": 0.757,
+        "N12-N11": 0.852,
+        "N11-N10": 0.72,
+        "N10-N9": 0.954,
+        "N9-N8": 1.802,
+        "N8-N7": 1.075,
+        "N7-N5": 1.663,
+        "N5-N4": 0.835,
+        "N4-N3": 1.285,
+        "N3-N2": 0.731,
+        "N2-N1": 0.623,
+        "N1-CEN-SUK": 0.981,
+        "CEN-SUK-E1": 0.972,
+        "E1-E2": 0.648,
+        "E2-E3": 0.766,
+        "E3-E4": 0.658,
+        "E4-E5": 1.25,
+        "E5-E6": 1.174,
+        "E6-E7": 0.884,
+        "E7-E8": 0.82,
+        "E8-E9": 1.535,
+        "E9-E10": 1.091,
+        "E10-E11": 0.921,
+        "E11-E12": 1.093,
+        "E12-E13": 1.409,
+        "E13-E14": 0.833,
+        "E14-E15": 1.759,
+        "E15-E16": 1.103,
+        "E16-E17": 1.909,
+        "E17-E18": 1.546,
+        "E18-E19": 0.744,
+        "E19-E20": 1.799,
+        "E20-E21": 0.924,
+        "E21-E22": 0.753,
+        "E22-E23": 1.212
+      },
       "fareGroup": "bts-main"
     },
     {
@@ -84,11 +177,63 @@
         "CEN-SIL",
         "S1",
         "S2",
-        "S3"
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12"
       ],
+      "extraPaths": [],
       "avgMinutesBetweenStations": 2,
       "segmentMinutes": {},
+      "segmentKm": {
+        "W1-CEN-SIL": 0.564,
+        "CEN-SIL-S1": 1.221,
+        "S1-S2": 1.415,
+        "S2-S3": 1.017,
+        "S3-S4": 0.613,
+        "S4-S5": 0.59,
+        "S5-S6": 0.813,
+        "S6-S7": 1.27,
+        "S7-S8": 0.817,
+        "S8-S9": 1.02,
+        "S9-S10": 1.159,
+        "S10-S11": 0.914,
+        "S11-S12": 1.677
+      },
       "fareGroup": "bts-main"
+    },
+    {
+      "id": "bts-gold",
+      "operatorId": "bts",
+      "name": {
+        "en": "BTS Gold Line",
+        "th": "รถไฟฟ้าสายสีทอง"
+      },
+      "shortName": {
+        "en": "Gold Line",
+        "th": "สายสีทอง"
+      },
+      "color": "#C9A227",
+      "textColor": "#0A0A0A",
+      "stations": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "extraPaths": [],
+      "avgMinutesBetweenStations": 1.5,
+      "segmentMinutes": {},
+      "segmentKm": {
+        "G1-G2": 1.148,
+        "G2-G3": 0.495
+      },
+      "fareGroup": "bts-gold"
     },
     {
       "id": "mrt-blue",
@@ -104,26 +249,303 @@
       "color": "#2E6BD6",
       "textColor": "#FFFFFF",
       "stations": [
-        "BL13",
-        "BL14",
-        "BL15",
-        "BL16",
-        "BL17",
-        "BL18",
-        "BL19",
-        "BL20",
-        "BL21",
-        "BL22",
-        "BL23",
-        "BL24",
-        "BL25",
-        "BL26",
+        "BL38",
+        "BL37",
+        "BL36",
+        "BL35",
+        "BL34",
+        "BL33",
+        "BL01",
+        "BL32",
+        "BL31",
+        "BL30",
+        "BL29",
+        "BL28",
         "BL27",
-        "BL28"
+        "BL26",
+        "BL25",
+        "BL24",
+        "BL23",
+        "BL22",
+        "BL21",
+        "BL20",
+        "BL19",
+        "BL18",
+        "BL17",
+        "BL16",
+        "BL15",
+        "BL14",
+        "BL13",
+        "BL12",
+        "BL11",
+        "BL10",
+        "BL09",
+        "BL08",
+        "BL07",
+        "BL06",
+        "BL05",
+        "BL04",
+        "BL03",
+        "BL02"
+      ],
+      "extraPaths": [
+        [
+          "BL02",
+          "BL01"
+        ]
       ],
       "avgMinutesBetweenStations": 2.3,
       "segmentMinutes": {},
+      "segmentKm": {
+        "BL38-BL37": 1.392,
+        "BL37-BL36": 1.3,
+        "BL36-BL35": 1.245,
+        "BL35-BL34": 1.362,
+        "BL34-BL33": 0.995,
+        "BL33-BL01": 1.109,
+        "BL01-BL32": 1.596,
+        "BL32-BL31": 1.403,
+        "BL31-BL30": 1.123,
+        "BL30-BL29": 1.003,
+        "BL29-BL28": 0.943,
+        "BL28-BL27": 1.532,
+        "BL27-BL26": 0.816,
+        "BL26-BL25": 1.016,
+        "BL25-BL24": 1.008,
+        "BL24-BL23": 0.792,
+        "BL23-BL22": 1.699,
+        "BL22-BL21": 1.32,
+        "BL21-BL20": 0.984,
+        "BL20-BL19": 1.072,
+        "BL19-BL18": 1.5,
+        "BL18-BL17": 1.203,
+        "BL17-BL16": 1.058,
+        "BL16-BL15": 0.934,
+        "BL15-BL14": 1.422,
+        "BL14-BL13": 1.686,
+        "BL13-BL12": 0.862,
+        "BL12-BL11": 0.95,
+        "BL11-BL10": 1.198,
+        "BL10-BL09": 1.055,
+        "BL09-BL08": 1.624,
+        "BL08-BL07": 0.903,
+        "BL07-BL06": 1.583,
+        "BL06-BL05": 1.143,
+        "BL05-BL04": 2.031,
+        "BL04-BL03": 0.991,
+        "BL03-BL02": 1.743,
+        "BL02-BL01": 1.245
+      },
       "fareGroup": "mrt-blue"
+    },
+    {
+      "id": "mrt-purple",
+      "operatorId": "mrt",
+      "name": {
+        "en": "MRT Purple Line",
+        "th": "รถไฟฟ้ามหานคร สายสีม่วง"
+      },
+      "shortName": {
+        "en": "MRT Purple",
+        "th": "MRT สีม่วง"
+      },
+      "color": "#8B3FA8",
+      "textColor": "#FFFFFF",
+      "stations": [
+        "PP01",
+        "PP02",
+        "PP03",
+        "PP04",
+        "PP05",
+        "PP06",
+        "PP07",
+        "PP08",
+        "PP09",
+        "PP10",
+        "PP11",
+        "PP12",
+        "PP13",
+        "PP14",
+        "PP15",
+        "PP16"
+      ],
+      "extraPaths": [],
+      "avgMinutesBetweenStations": 2.5,
+      "segmentMinutes": {},
+      "segmentKm": {
+        "PP01-PP02": 1.275,
+        "PP02-PP03": 1.568,
+        "PP03-PP04": 1.564,
+        "PP04-PP05": 1.206,
+        "PP05-PP06": 1.235,
+        "PP06-PP07": 1.254,
+        "PP07-PP08": 1.463,
+        "PP08-PP09": 1.625,
+        "PP09-PP10": 1.24,
+        "PP10-PP11": 0.923,
+        "PP11-PP12": 1.793,
+        "PP12-PP13": 1.21,
+        "PP13-PP14": 1.643,
+        "PP14-PP15": 1.382,
+        "PP15-PP16": 1.567
+      },
+      "fareGroup": "mrt-purple"
+    },
+    {
+      "id": "mrt-yellow",
+      "operatorId": "ebm",
+      "name": {
+        "en": "MRT Yellow Line",
+        "th": "รถไฟฟ้าสายสีเหลือง"
+      },
+      "shortName": {
+        "en": "MRT Yellow",
+        "th": "MRT สีเหลือง"
+      },
+      "color": "#F2C230",
+      "textColor": "#0A0A0A",
+      "stations": [
+        "YL01",
+        "YL02",
+        "YL03",
+        "YL04",
+        "YL05",
+        "YL06",
+        "YL07",
+        "YL08",
+        "YL09",
+        "YL10",
+        "YL11",
+        "YL12",
+        "YL13",
+        "YL14",
+        "YL15",
+        "YL16",
+        "YL17",
+        "YL18",
+        "YL19",
+        "YL20",
+        "YL21",
+        "YL22",
+        "YL23"
+      ],
+      "extraPaths": [],
+      "avgMinutesBetweenStations": 2.3,
+      "segmentMinutes": {},
+      "segmentKm": {
+        "YL01-YL02": 1.342,
+        "YL02-YL03": 1.278,
+        "YL03-YL04": 1.635,
+        "YL04-YL05": 0.749,
+        "YL05-YL06": 1.195,
+        "YL06-YL07": 0.824,
+        "YL07-YL08": 1.241,
+        "YL08-YL09": 1.149,
+        "YL09-YL10": 1.287,
+        "YL10-YL11": 1.638,
+        "YL11-YL12": 1.208,
+        "YL12-YL13": 1.606,
+        "YL13-YL14": 1.143,
+        "YL14-YL15": 1.153,
+        "YL15-YL16": 1.586,
+        "YL16-YL17": 1.007,
+        "YL17-YL18": 1.449,
+        "YL18-YL19": 1.436,
+        "YL19-YL20": 1.328,
+        "YL20-YL21": 1.161,
+        "YL21-YL22": 1.576,
+        "YL22-YL23": 1.727
+      },
+      "fareGroup": "mrt-yellow"
+    },
+    {
+      "id": "mrt-pink",
+      "operatorId": "nbm",
+      "name": {
+        "en": "MRT Pink Line",
+        "th": "รถไฟฟ้าสายสีชมพู"
+      },
+      "shortName": {
+        "en": "MRT Pink",
+        "th": "MRT สีชมพู"
+      },
+      "color": "#E5609C",
+      "textColor": "#0A0A0A",
+      "stations": [
+        "PK01",
+        "PK02",
+        "PK03",
+        "PK04",
+        "PK05",
+        "PK06",
+        "PK07",
+        "PK08",
+        "PK09",
+        "PK10",
+        "PK11",
+        "PK12",
+        "PK13",
+        "PK14",
+        "PK15",
+        "PK16",
+        "PK17",
+        "PK18",
+        "PK19",
+        "PK20",
+        "PK21",
+        "PK22",
+        "PK23",
+        "PK24",
+        "PK25",
+        "PK26",
+        "PK27",
+        "PK28",
+        "PK29",
+        "PK30"
+      ],
+      "extraPaths": [
+        [
+          "PK10",
+          "MT01",
+          "MT02"
+        ]
+      ],
+      "avgMinutesBetweenStations": 2.3,
+      "segmentMinutes": {},
+      "segmentKm": {
+        "PK01-PK02": 0.751,
+        "PK02-PK03": 1.358,
+        "PK03-PK04": 1.796,
+        "PK04-PK05": 1.098,
+        "PK05-PK06": 0.904,
+        "PK06-PK07": 1.164,
+        "PK07-PK08": 1.512,
+        "PK08-PK09": 1.226,
+        "PK09-PK10": 0.82,
+        "PK10-PK11": 1.344,
+        "PK11-PK12": 0.826,
+        "PK12-PK13": 0.972,
+        "PK13-PK14": 0.85,
+        "PK14-PK15": 0.85,
+        "PK15-PK16": 1.078,
+        "PK16-PK17": 0.706,
+        "PK17-PK18": 1.875,
+        "PK18-PK19": 1.027,
+        "PK19-PK20": 0.753,
+        "PK20-PK21": 1.316,
+        "PK21-PK22": 0.911,
+        "PK22-PK23": 1.057,
+        "PK23-PK24": 1.226,
+        "PK24-PK25": 1.469,
+        "PK25-PK26": 1.269,
+        "PK26-PK27": 2.019,
+        "PK27-PK28": 1.047,
+        "PK28-PK29": 1.428,
+        "PK29-PK30": 0.958,
+        "PK10-MT01": 1.073,
+        "MT01-MT02": 0.895
+      },
+      "fareGroup": "mrt-pink"
     },
     {
       "id": "arl",
@@ -148,6 +570,7 @@
         "A2",
         "A1"
       ],
+      "extraPaths": [],
       "avgMinutesBetweenStations": 4,
       "segmentMinutes": {
         "A8-A7": 2,
@@ -158,10 +581,283 @@
         "A3-A2": 4,
         "A2-A1": 5
       },
+      "segmentKm": {
+        "A8-A7": 0.869,
+        "A7-A6": 2.2,
+        "A6-A5": 4.246,
+        "A5-A4": 4.92,
+        "A4-A3": 4.888,
+        "A3-A2": 6.354,
+        "A2-A1": 4.993
+      },
       "fareGroup": "arl"
+    },
+    {
+      "id": "srt-dark-red",
+      "operatorId": "srt",
+      "name": {
+        "en": "SRT Dark Red Line",
+        "th": "รถไฟชานเมือง สายสีแดงเข้ม"
+      },
+      "shortName": {
+        "en": "SRT Dark Red",
+        "th": "สายสีแดงเข้ม"
+      },
+      "color": "#9E1B2B",
+      "textColor": "#FFFFFF",
+      "stations": [
+        "RN01",
+        "RN02",
+        "RN03",
+        "RN04",
+        "RN05",
+        "RN06",
+        "RN07",
+        "RN08",
+        "RN09",
+        "RN10"
+      ],
+      "extraPaths": [],
+      "avgMinutesBetweenStations": 2.6,
+      "segmentMinutes": {},
+      "segmentKm": {
+        "RN01-RN02": 2.678,
+        "RN02-RN03": 1.878,
+        "RN03-RN04": 0.974,
+        "RN04-RN05": 1.362,
+        "RN05-RN06": 3.294,
+        "RN06-RN07": 1.563,
+        "RN07-RN08": 2.031,
+        "RN08-RN09": 5.978,
+        "RN09-RN10": 2.782
+      },
+      "fareGroup": "srt-red"
+    },
+    {
+      "id": "srt-light-red",
+      "operatorId": "srt",
+      "name": {
+        "en": "SRT Light Red Line",
+        "th": "รถไฟชานเมือง สายสีแดงอ่อน"
+      },
+      "shortName": {
+        "en": "SRT Light Red",
+        "th": "สายสีแดงอ่อน"
+      },
+      "color": "#E0707A",
+      "textColor": "#0A0A0A",
+      "stations": [
+        "RW01",
+        "RW02",
+        "RW05",
+        "RW06"
+      ],
+      "extraPaths": [],
+      "avgMinutesBetweenStations": 5,
+      "segmentMinutes": {},
+      "segmentKm": {
+        "RW01-RW02": 2.988,
+        "RW02-RW05": 7.217,
+        "RW05-RW06": 4.269
+      },
+      "fareGroup": "srt-red"
     }
   ],
   "stations": [
+    {
+      "id": "N24",
+      "lineId": "bts-sukhumvit",
+      "code": "N24",
+      "name": {
+        "en": "Khu Khot",
+        "th": "คูคต"
+      },
+      "lat": 13.932348,
+      "lng": 100.646523,
+      "aliases": []
+    },
+    {
+      "id": "N23",
+      "lineId": "bts-sukhumvit",
+      "code": "N23",
+      "name": {
+        "en": "Yaek Kor Por Aor",
+        "th": "แยก คปอ."
+      },
+      "lat": 13.925001,
+      "lng": 100.625855,
+      "aliases": []
+    },
+    {
+      "id": "N22",
+      "lineId": "bts-sukhumvit",
+      "code": "N22",
+      "name": {
+        "en": "Royal Thai Air Force Museum",
+        "th": "พิพิธภัณฑ์กองทัพอากาศ"
+      },
+      "lat": 13.917962,
+      "lng": 100.621714,
+      "aliases": []
+    },
+    {
+      "id": "N21",
+      "lineId": "bts-sukhumvit",
+      "code": "N21",
+      "name": {
+        "en": "Bhumibol Adulyadej Hospital",
+        "th": "โรงพยาบาลภูมิพลอดุลยเดช"
+      },
+      "lat": 13.910705,
+      "lng": 100.617417,
+      "aliases": []
+    },
+    {
+      "id": "N20",
+      "lineId": "bts-sukhumvit",
+      "code": "N20",
+      "name": {
+        "en": "Saphan Mai",
+        "th": "สะพานใหม่"
+      },
+      "lat": 13.896604,
+      "lng": 100.609098,
+      "aliases": []
+    },
+    {
+      "id": "N19",
+      "lineId": "bts-sukhumvit",
+      "code": "N19",
+      "name": {
+        "en": "Sai Yud",
+        "th": "สายหยุด"
+      },
+      "lat": 13.888441,
+      "lng": 100.604288,
+      "aliases": []
+    },
+    {
+      "id": "N18",
+      "lineId": "bts-sukhumvit",
+      "code": "N18",
+      "name": {
+        "en": "Phahon Yothin 59",
+        "th": "พหลโยธิน 59"
+      },
+      "lat": 13.882439,
+      "lng": 100.60075,
+      "aliases": []
+    },
+    {
+      "id": "N17",
+      "lineId": "bts-sukhumvit",
+      "code": "N17",
+      "name": {
+        "en": "Wat Phra Sri Mahathat",
+        "th": "วัดพระศรีมหาธาตุ"
+      },
+      "lat": 13.875222,
+      "lng": 100.59682,
+      "aliases": [],
+      "complexId": "wat-phra-sri-mahathat"
+    },
+    {
+      "id": "N16",
+      "lineId": "bts-sukhumvit",
+      "code": "N16",
+      "name": {
+        "en": "11th Infantry Regiment",
+        "th": "กรมทหารราบที่ 11"
+      },
+      "lat": 13.867571,
+      "lng": 100.591993,
+      "aliases": []
+    },
+    {
+      "id": "N15",
+      "lineId": "bts-sukhumvit",
+      "code": "N15",
+      "name": {
+        "en": "Bang Bua",
+        "th": "บางบัว"
+      },
+      "lat": 13.856037,
+      "lng": 100.585199,
+      "aliases": []
+    },
+    {
+      "id": "N14",
+      "lineId": "bts-sukhumvit",
+      "code": "N14",
+      "name": {
+        "en": "Royal Forest Department",
+        "th": "กรมป่าไม้"
+      },
+      "lat": 13.850317,
+      "lng": 100.581835,
+      "aliases": []
+    },
+    {
+      "id": "N13",
+      "lineId": "bts-sukhumvit",
+      "code": "N13",
+      "name": {
+        "en": "Kasetsart University",
+        "th": "มหาวิทยาลัยเกษตรศาสตร์"
+      },
+      "lat": 13.842302,
+      "lng": 100.577123,
+      "aliases": []
+    },
+    {
+      "id": "N12",
+      "lineId": "bts-sukhumvit",
+      "code": "N12",
+      "name": {
+        "en": "Sena Nikhom",
+        "th": "เสนานิคม"
+      },
+      "lat": 13.836392,
+      "lng": 100.573648,
+      "aliases": []
+    },
+    {
+      "id": "N11",
+      "lineId": "bts-sukhumvit",
+      "code": "N11",
+      "name": {
+        "en": "Ratchayothin",
+        "th": "รัชโยธิน"
+      },
+      "lat": 13.829738,
+      "lng": 100.56974,
+      "aliases": []
+    },
+    {
+      "id": "N10",
+      "lineId": "bts-sukhumvit",
+      "code": "N10",
+      "name": {
+        "en": "Phahon Yothin 24",
+        "th": "พหลโยธิน 24"
+      },
+      "lat": 13.824114,
+      "lng": 100.566441,
+      "aliases": []
+    },
+    {
+      "id": "N9",
+      "lineId": "bts-sukhumvit",
+      "code": "N9",
+      "name": {
+        "en": "Ha Yaek Lat Phrao",
+        "th": "ห้าแยกลาดพร้าว"
+      },
+      "lat": 13.816634,
+      "lng": 100.562128,
+      "aliases": [],
+      "complexId": "ha-yaek-lat-phrao"
+    },
     {
       "id": "N8",
       "lineId": "bts-sukhumvit",
@@ -170,12 +866,13 @@
         "en": "Mo Chit",
         "th": "หมอชิต"
       },
-      "lat": 13.8026,
-      "lng": 100.5538,
+      "lat": 13.802598,
+      "lng": 100.553811,
       "aliases": [
         "Chatuchak Market",
         "JJ Market",
-        "จตุจักร"
+        "จตุจักร",
+        "Chatuchak Weekend Market"
       ],
       "complexId": "mo-chit"
     },
@@ -187,8 +884,8 @@
         "en": "Saphan Khwai",
         "th": "สะพานควาย"
       },
-      "lat": 13.7939,
-      "lng": 100.5497,
+      "lat": 13.793819,
+      "lng": 100.549724,
       "aliases": []
     },
     {
@@ -199,8 +896,8 @@
         "en": "Ari",
         "th": "อารีย์"
       },
-      "lat": 13.7797,
-      "lng": 100.5446,
+      "lat": 13.779706,
+      "lng": 100.54464,
       "aliases": []
     },
     {
@@ -211,8 +908,8 @@
         "en": "Sanam Pao",
         "th": "สนามเป้า"
       },
-      "lat": 13.7726,
-      "lng": 100.542,
+      "lat": 13.772615,
+      "lng": 100.542093,
       "aliases": []
     },
     {
@@ -223,8 +920,8 @@
         "en": "Victory Monument",
         "th": "อนุสาวรีย์ชัยสมรภูมิ"
       },
-      "lat": 13.7628,
-      "lng": 100.5372,
+      "lat": 13.762753,
+      "lng": 100.537067,
       "aliases": []
     },
     {
@@ -235,8 +932,8 @@
         "en": "Phaya Thai",
         "th": "พญาไท"
       },
-      "lat": 13.7568,
-      "lng": 100.5339,
+      "lat": 13.756968,
+      "lng": 100.53385,
       "aliases": [
         "Phayathai"
       ],
@@ -250,8 +947,8 @@
         "en": "Ratchathewi",
         "th": "ราชเทวี"
       },
-      "lat": 13.7518,
-      "lng": 100.5315,
+      "lat": 13.751879,
+      "lng": 100.531572,
       "aliases": []
     },
     {
@@ -262,8 +959,8 @@
         "en": "Siam",
         "th": "สยาม"
       },
-      "lat": 13.7456,
-      "lng": 100.5341,
+      "lat": 13.745697,
+      "lng": 100.534234,
       "aliases": [
         "Siam Paragon",
         "Siam Square"
@@ -278,8 +975,8 @@
         "en": "Chit Lom",
         "th": "ชิดลม"
       },
-      "lat": 13.7441,
-      "lng": 100.543,
+      "lat": 13.744119,
+      "lng": 100.543073,
       "aliases": []
     },
     {
@@ -290,8 +987,8 @@
         "en": "Phloen Chit",
         "th": "เพลินจิต"
       },
-      "lat": 13.743,
-      "lng": 100.549,
+      "lat": 13.74309,
+      "lng": 100.548979,
       "aliases": []
     },
     {
@@ -302,8 +999,8 @@
         "en": "Nana",
         "th": "นานา"
       },
-      "lat": 13.7405,
-      "lng": 100.5554,
+      "lat": 13.740555,
+      "lng": 100.555443,
       "aliases": []
     },
     {
@@ -314,8 +1011,8 @@
         "en": "Asok",
         "th": "อโศก"
       },
-      "lat": 13.737,
-      "lng": 100.5603,
+      "lat": 13.737068,
+      "lng": 100.560364,
       "aliases": [
         "Terminal 21",
         "Asoke"
@@ -330,8 +1027,8 @@
         "en": "Phrom Phong",
         "th": "พร้อมพงษ์"
       },
-      "lat": 13.7305,
-      "lng": 100.5697,
+      "lat": 13.730452,
+      "lng": 100.569724,
       "aliases": [
         "EmQuartier",
         "Emporium"
@@ -345,8 +1042,8 @@
         "en": "Thong Lo",
         "th": "ทองหล่อ"
       },
-      "lat": 13.7243,
-      "lng": 100.5784,
+      "lat": 13.724257,
+      "lng": 100.57853,
       "aliases": []
     },
     {
@@ -357,8 +1054,8 @@
         "en": "Ekkamai",
         "th": "เอกมัย"
       },
-      "lat": 13.7194,
-      "lng": 100.585,
+      "lat": 13.719551,
+      "lng": 100.585128,
       "aliases": []
     },
     {
@@ -369,8 +1066,8 @@
         "en": "Phra Khanong",
         "th": "พระโขนง"
       },
-      "lat": 13.7152,
-      "lng": 100.5917,
+      "lat": 13.715189,
+      "lng": 100.591248,
       "aliases": []
     },
     {
@@ -381,8 +1078,179 @@
         "en": "On Nut",
         "th": "อ่อนนุช"
       },
-      "lat": 13.7056,
-      "lng": 100.6011,
+      "lat": 13.705632,
+      "lng": 100.601023,
+      "aliases": [
+        "On Nut"
+      ]
+    },
+    {
+      "id": "E10",
+      "lineId": "bts-sukhumvit",
+      "code": "E10",
+      "name": {
+        "en": "Bang Chak",
+        "th": "บางจาก"
+      },
+      "lat": 13.696772,
+      "lng": 100.605357,
+      "aliases": []
+    },
+    {
+      "id": "E11",
+      "lineId": "bts-sukhumvit",
+      "code": "E11",
+      "name": {
+        "en": "Punnawithi",
+        "th": "ปุณณวิถี"
+      },
+      "lat": 13.689289,
+      "lng": 100.609014,
+      "aliases": []
+    },
+    {
+      "id": "E12",
+      "lineId": "bts-sukhumvit",
+      "code": "E12",
+      "name": {
+        "en": "Udom Suk",
+        "th": "อุดมสุข"
+      },
+      "lat": 13.679868,
+      "lng": 100.60949,
+      "aliases": []
+    },
+    {
+      "id": "E13",
+      "lineId": "bts-sukhumvit",
+      "code": "E13",
+      "name": {
+        "en": "Bang Na",
+        "th": "บางนา"
+      },
+      "lat": 13.668136,
+      "lng": 100.604681,
+      "aliases": []
+    },
+    {
+      "id": "E14",
+      "lineId": "bts-sukhumvit",
+      "code": "E14",
+      "name": {
+        "en": "Bearing",
+        "th": "แบริ่ง"
+      },
+      "lat": 13.66118,
+      "lng": 100.601825,
+      "aliases": []
+    },
+    {
+      "id": "E15",
+      "lineId": "bts-sukhumvit",
+      "code": "E15",
+      "name": {
+        "en": "Samrong",
+        "th": "สำโรง"
+      },
+      "lat": 13.64647,
+      "lng": 100.595855,
+      "aliases": [],
+      "complexId": "samrong"
+    },
+    {
+      "id": "E16",
+      "lineId": "bts-sukhumvit",
+      "code": "E16",
+      "name": {
+        "en": "Pu Chao",
+        "th": "ปู่เจ้า"
+      },
+      "lat": 13.637274,
+      "lng": 100.592027,
+      "aliases": []
+    },
+    {
+      "id": "E17",
+      "lineId": "bts-sukhumvit",
+      "code": "E17",
+      "name": {
+        "en": "Chang Erawan",
+        "th": "ช้างเอราวัณ"
+      },
+      "lat": 13.621542,
+      "lng": 100.590165,
+      "aliases": []
+    },
+    {
+      "id": "E18",
+      "lineId": "bts-sukhumvit",
+      "code": "E18",
+      "name": {
+        "en": "Royal Thai Naval Academy",
+        "th": "โรงเรียนนายเรือ"
+      },
+      "lat": 13.608433,
+      "lng": 100.59494,
+      "aliases": []
+    },
+    {
+      "id": "E19",
+      "lineId": "bts-sukhumvit",
+      "code": "E19",
+      "name": {
+        "en": "Pak Nam",
+        "th": "ปากน้ำ"
+      },
+      "lat": 13.602095,
+      "lng": 100.597137,
+      "aliases": []
+    },
+    {
+      "id": "E20",
+      "lineId": "bts-sukhumvit",
+      "code": "E20",
+      "name": {
+        "en": "Srinagarindra",
+        "th": "ศรีนครินทร์"
+      },
+      "lat": 13.592023,
+      "lng": 100.609025,
+      "aliases": []
+    },
+    {
+      "id": "E21",
+      "lineId": "bts-sukhumvit",
+      "code": "E21",
+      "name": {
+        "en": "Phraek Sa",
+        "th": "แพรกษา"
+      },
+      "lat": 13.584224,
+      "lng": 100.607882,
+      "aliases": []
+    },
+    {
+      "id": "E22",
+      "lineId": "bts-sukhumvit",
+      "code": "E22",
+      "name": {
+        "en": "Sai Luat",
+        "th": "สายลวด"
+      },
+      "lat": 13.577864,
+      "lng": 100.605488,
+      "aliases": []
+    },
+    {
+      "id": "E23",
+      "lineId": "bts-sukhumvit",
+      "code": "E23",
+      "name": {
+        "en": "Kheha",
+        "th": "เคหะฯ"
+      },
+      "lat": 13.567706,
+      "lng": 100.607726,
       "aliases": []
     },
     {
@@ -393,8 +1261,8 @@
         "en": "National Stadium",
         "th": "สนามกีฬาแห่งชาติ"
       },
-      "lat": 13.7464,
-      "lng": 100.529,
+      "lat": 13.746532,
+      "lng": 100.52909,
       "aliases": [
         "MBK",
         "MBK Center"
@@ -408,8 +1276,8 @@
         "en": "Siam",
         "th": "สยาม"
       },
-      "lat": 13.7456,
-      "lng": 100.5341,
+      "lat": 13.745558,
+      "lng": 100.534208,
       "aliases": [
         "Siam Paragon",
         "Siam Square"
@@ -424,8 +1292,8 @@
         "en": "Ratchadamri",
         "th": "ราชดำริ"
       },
-      "lat": 13.7393,
-      "lng": 100.5393,
+      "lat": 13.73947,
+      "lng": 100.539468,
       "aliases": []
     },
     {
@@ -436,8 +1304,8 @@
         "en": "Sala Daeng",
         "th": "ศาลาแดง"
       },
-      "lat": 13.7286,
-      "lng": 100.5343,
+      "lat": 13.728551,
+      "lng": 100.534345,
       "aliases": [],
       "complexId": "sala-daeng"
     },
@@ -449,167 +1317,375 @@
         "en": "Chong Nonsi",
         "th": "ช่องนนทรี"
       },
-      "lat": 13.7237,
-      "lng": 100.5293,
+      "lat": 13.723803,
+      "lng": 100.529348,
       "aliases": []
     },
     {
-      "id": "BL13",
-      "lineId": "mrt-blue",
-      "code": "BL13",
+      "id": "S4",
+      "lineId": "bts-silom",
+      "code": "S4",
       "name": {
-        "en": "Chatuchak Park",
-        "th": "สวนจตุจักร"
+        "en": "Saint Louis",
+        "th": "เซนต์หลุยส์"
       },
-      "lat": 13.803,
-      "lng": 100.5537,
+      "lat": 13.720797,
+      "lng": 100.526694,
+      "aliases": []
+    },
+    {
+      "id": "S5",
+      "lineId": "bts-silom",
+      "code": "S5",
+      "name": {
+        "en": "Surasak",
+        "th": "สุรศักดิ์"
+      },
+      "lat": 13.71925,
+      "lng": 100.521472,
+      "aliases": []
+    },
+    {
+      "id": "S6",
+      "lineId": "bts-silom",
+      "code": "S6",
+      "name": {
+        "en": "Saphan Taksin",
+        "th": "สะพานตากสิน"
+      },
+      "lat": 13.718813,
+      "lng": 100.514223,
       "aliases": [
-        "Chatuchak Market",
-        "JJ Market",
-        "จตุจักร"
+        "Sathorn Pier",
+        "Chao Phraya Express Boat"
+      ]
+    },
+    {
+      "id": "S7",
+      "lineId": "bts-silom",
+      "code": "S7",
+      "name": {
+        "en": "Krung Thon Buri",
+        "th": "กรุงธนบุรี"
+      },
+      "lat": 13.720956,
+      "lng": 100.502718,
+      "aliases": [],
+      "complexId": "krung-thon-buri"
+    },
+    {
+      "id": "S8",
+      "lineId": "bts-silom",
+      "code": "S8",
+      "name": {
+        "en": "Wongwian Yai",
+        "th": "วงเวียนใหญ่"
+      },
+      "lat": 13.721109,
+      "lng": 100.495156,
+      "aliases": []
+    },
+    {
+      "id": "S9",
+      "lineId": "bts-silom",
+      "code": "S9",
+      "name": {
+        "en": "Pho Nimit",
+        "th": "โพธิ์นิมิตร"
+      },
+      "lat": 13.719267,
+      "lng": 100.485965,
+      "aliases": []
+    },
+    {
+      "id": "S10",
+      "lineId": "bts-silom",
+      "code": "S10",
+      "name": {
+        "en": "Talat Phlu",
+        "th": "ตลาดพลู"
+      },
+      "lat": 13.714244,
+      "lng": 100.476677,
+      "aliases": []
+    },
+    {
+      "id": "S11",
+      "lineId": "bts-silom",
+      "code": "S11",
+      "name": {
+        "en": "Wutthakat",
+        "th": "วุฒากาศ"
+      },
+      "lat": 13.71305,
+      "lng": 100.46892,
+      "aliases": []
+    },
+    {
+      "id": "S12",
+      "lineId": "bts-silom",
+      "code": "S12",
+      "name": {
+        "en": "Bang Wa",
+        "th": "บางหว้า"
+      },
+      "lat": 13.720796,
+      "lng": 100.457802,
+      "aliases": [],
+      "complexId": "bang-wa"
+    },
+    {
+      "id": "G1",
+      "lineId": "bts-gold",
+      "code": "G1",
+      "name": {
+        "en": "Krung Thon Buri",
+        "th": "กรุงธนบุรี"
+      },
+      "lat": 13.721168,
+      "lng": 100.503714,
+      "aliases": [],
+      "complexId": "krung-thon-buri"
+    },
+    {
+      "id": "G2",
+      "lineId": "bts-gold",
+      "code": "G2",
+      "name": {
+        "en": "Charoen Nakhon",
+        "th": "เจริญนคร"
+      },
+      "lat": 13.726462,
+      "lng": 100.509052,
+      "aliases": [
+        "IconSiam",
+        "ไอคอนสยาม"
+      ]
+    },
+    {
+      "id": "G3",
+      "lineId": "bts-gold",
+      "code": "G3",
+      "name": {
+        "en": "Khlong San",
+        "th": "คลองสาน"
+      },
+      "lat": 13.730325,
+      "lng": 100.507728,
+      "aliases": [
+        "IconSiam",
+        "ไอคอนสยาม"
+      ]
+    },
+    {
+      "id": "BL38",
+      "lineId": "mrt-blue",
+      "code": "BL38",
+      "name": {
+        "en": "Lak Song",
+        "th": "หลักสอง"
+      },
+      "lat": 13.710856,
+      "lng": 100.409493,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL37",
+      "lineId": "mrt-blue",
+      "code": "BL37",
+      "name": {
+        "en": "Bang Khae",
+        "th": "บางแค"
+      },
+      "lat": 13.711917,
+      "lng": 100.422336,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL36",
+      "lineId": "mrt-blue",
+      "code": "BL36",
+      "name": {
+        "en": "Phasi Charoen",
+        "th": "ภาษีเจริญ"
+      },
+      "lat": 13.712898,
+      "lng": 100.434332,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL35",
+      "lineId": "mrt-blue",
+      "code": "BL35",
+      "name": {
+        "en": "Phetkasem 48",
+        "th": "เพชรเกษม 48"
+      },
+      "lat": 13.715538,
+      "lng": 100.445453,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL34",
+      "lineId": "mrt-blue",
+      "code": "BL34",
+      "name": {
+        "en": "Bang Wa",
+        "th": "บางหว้า"
+      },
+      "lat": 13.720259,
+      "lng": 100.457037,
+      "aliases": [],
+      "underground": true,
+      "complexId": "bang-wa"
+    },
+    {
+      "id": "BL33",
+      "lineId": "mrt-blue",
+      "code": "BL33",
+      "name": {
+        "en": "Bang Phai",
+        "th": "บางไผ่"
+      },
+      "lat": 13.72461,
+      "lng": 100.465086,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL01",
+      "lineId": "mrt-blue",
+      "code": "BL01",
+      "name": {
+        "en": "Tha Phra",
+        "th": "ท่าพระ"
+      },
+      "lat": 13.729609,
+      "lng": 100.473966,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL32",
+      "lineId": "mrt-blue",
+      "code": "BL32",
+      "name": {
+        "en": "Itsaraphap",
+        "th": "อิสรภาพ"
+      },
+      "lat": 13.738327,
+      "lng": 100.485702,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL31",
+      "lineId": "mrt-blue",
+      "code": "BL31",
+      "name": {
+        "en": "Sanam Chai",
+        "th": "สนามไชย"
+      },
+      "lat": 13.744334,
+      "lng": 100.494692,
+      "aliases": [
+        "Grand Palace",
+        "Wat Pho",
+        "วัดโพธิ์"
       ],
-      "complexId": "mo-chit",
       "underground": true
     },
     {
-      "id": "BL14",
+      "id": "BL30",
       "lineId": "mrt-blue",
-      "code": "BL14",
+      "code": "BL30",
       "name": {
-        "en": "Phahon Yothin",
-        "th": "พหลโยธิน"
+        "en": "Sam Yot",
+        "th": "สามยอด"
       },
-      "lat": 13.8136,
-      "lng": 100.5616,
+      "lat": 13.746981,
+      "lng": 100.502303,
       "aliases": [],
       "underground": true
     },
     {
-      "id": "BL15",
+      "id": "BL29",
       "lineId": "mrt-blue",
-      "code": "BL15",
+      "code": "BL29",
       "name": {
-        "en": "Lat Phrao",
-        "th": "ลาดพร้าว"
+        "en": "Wat Mangkon",
+        "th": "วัดมังกร"
       },
-      "lat": 13.8063,
-      "lng": 100.5733,
-      "aliases": [],
-      "underground": true
-    },
-    {
-      "id": "BL16",
-      "lineId": "mrt-blue",
-      "code": "BL16",
-      "name": {
-        "en": "Ratchadaphisek",
-        "th": "รัชดาภิเษก"
-      },
-      "lat": 13.799,
-      "lng": 100.5743,
-      "aliases": [],
-      "underground": true
-    },
-    {
-      "id": "BL17",
-      "lineId": "mrt-blue",
-      "code": "BL17",
-      "name": {
-        "en": "Sutthisan",
-        "th": "สุทธิสาร"
-      },
-      "lat": 13.7896,
-      "lng": 100.5741,
-      "aliases": [],
-      "underground": true
-    },
-    {
-      "id": "BL18",
-      "lineId": "mrt-blue",
-      "code": "BL18",
-      "name": {
-        "en": "Huai Khwang",
-        "th": "ห้วยขวาง"
-      },
-      "lat": 13.7785,
-      "lng": 100.5735,
-      "aliases": [],
-      "underground": true
-    },
-    {
-      "id": "BL19",
-      "lineId": "mrt-blue",
-      "code": "BL19",
-      "name": {
-        "en": "Thailand Cultural Centre",
-        "th": "ศูนย์วัฒนธรรมแห่งประเทศไทย"
-      },
-      "lat": 13.766,
-      "lng": 100.5701,
+      "lat": 13.742201,
+      "lng": 100.509905,
       "aliases": [
-        "Esplanade"
+        "Chinatown",
+        "Yaowarat",
+        "เยาวราช"
       ],
       "underground": true
     },
     {
-      "id": "BL20",
+      "id": "BL28",
       "lineId": "mrt-blue",
-      "code": "BL20",
+      "code": "BL28",
       "name": {
-        "en": "Phra Ram 9",
-        "th": "พระราม 9"
+        "en": "Hua Lamphong",
+        "th": "หัวลำโพง"
       },
-      "lat": 13.7575,
-      "lng": 100.5651,
+      "lat": 13.737408,
+      "lng": 100.517047,
+      "aliases": [
+        "Hua Lamphong railway station",
+        "Bangkok railway station"
+      ],
+      "underground": true
+    },
+    {
+      "id": "BL27",
+      "lineId": "mrt-blue",
+      "code": "BL27",
+      "name": {
+        "en": "Sam Yan",
+        "th": "สามย่าน"
+      },
+      "lat": 13.732046,
+      "lng": 100.530114,
       "aliases": [],
       "underground": true
     },
     {
-      "id": "BL21",
+      "id": "BL26",
       "lineId": "mrt-blue",
-      "code": "BL21",
+      "code": "BL26",
       "name": {
-        "en": "Phetchaburi",
-        "th": "เพชรบุรี"
+        "en": "Si Lom",
+        "th": "สีลม"
       },
-      "lat": 13.7487,
-      "lng": 100.5633,
+      "lat": 13.729174,
+      "lng": 100.537068,
       "aliases": [
-        "Makkasan"
+        "Silom"
       ],
-      "complexId": "makkasan",
-      "underground": true
+      "underground": true,
+      "complexId": "sala-daeng"
     },
     {
-      "id": "BL22",
+      "id": "BL25",
       "lineId": "mrt-blue",
-      "code": "BL22",
+      "code": "BL25",
       "name": {
-        "en": "Sukhumvit",
-        "th": "สุขุมวิท"
+        "en": "Lumphini",
+        "th": "ลุมพินี"
       },
-      "lat": 13.738,
-      "lng": 100.5612,
+      "lat": 13.725594,
+      "lng": 100.545718,
       "aliases": [
-        "Terminal 21",
-        "Asoke"
-      ],
-      "complexId": "asok",
-      "underground": true
-    },
-    {
-      "id": "BL23",
-      "lineId": "mrt-blue",
-      "code": "BL23",
-      "name": {
-        "en": "Queen Sirikit National Convention Centre",
-        "th": "ศูนย์การประชุมแห่งชาติสิริกิติ์"
-      },
-      "lat": 13.7231,
-      "lng": 100.5598,
-      "aliases": [
-        "QSNCC",
-        "Benjakitti Park"
+        "Lumpini Park"
       ],
       "underground": true
     },
@@ -621,68 +1697,1184 @@
         "en": "Khlong Toei",
         "th": "คลองเตย"
       },
-      "lat": 13.7222,
-      "lng": 100.5537,
+      "lat": 13.722053,
+      "lng": 100.554306,
       "aliases": [],
       "underground": true
     },
     {
-      "id": "BL25",
+      "id": "BL23",
       "lineId": "mrt-blue",
-      "code": "BL25",
+      "code": "BL23",
       "name": {
-        "en": "Lumphini",
-        "th": "ลุมพินี"
+        "en": "Queen Sirikit National Convention Centre",
+        "th": "ศูนย์การประชุมแห่งชาติสิริกิติ์"
       },
-      "lat": 13.7255,
-      "lng": 100.5455,
+      "lat": 13.722622,
+      "lng": 100.560067,
       "aliases": [
-        "Lumpini Park"
+        "QSNCC",
+        "Benjakitti Park"
       ],
       "underground": true
     },
     {
-      "id": "BL26",
+      "id": "BL22",
       "lineId": "mrt-blue",
-      "code": "BL26",
+      "code": "BL22",
       "name": {
-        "en": "Silom",
-        "th": "สีลม"
+        "en": "Sukhumvit",
+        "th": "สุขุมวิท"
       },
-      "lat": 13.7293,
-      "lng": 100.5367,
-      "aliases": [],
-      "complexId": "sala-daeng",
-      "underground": true
-    },
-    {
-      "id": "BL27",
-      "lineId": "mrt-blue",
-      "code": "BL27",
-      "name": {
-        "en": "Sam Yan",
-        "th": "สามย่าน"
-      },
-      "lat": 13.7325,
-      "lng": 100.5294,
-      "aliases": [],
-      "underground": true
-    },
-    {
-      "id": "BL28",
-      "lineId": "mrt-blue",
-      "code": "BL28",
-      "name": {
-        "en": "Hua Lamphong",
-        "th": "หัวลำโพง"
-      },
-      "lat": 13.7377,
-      "lng": 100.517,
+      "lat": 13.737472,
+      "lng": 100.561609,
       "aliases": [
-        "Hua Lamphong railway station",
-        "Bangkok railway station"
+        "Terminal 21",
+        "Asoke"
+      ],
+      "underground": true,
+      "complexId": "asok"
+    },
+    {
+      "id": "BL21",
+      "lineId": "mrt-blue",
+      "code": "BL21",
+      "name": {
+        "en": "Phetchaburi",
+        "th": "เพชรบุรี"
+      },
+      "lat": 13.749177,
+      "lng": 100.563483,
+      "aliases": [
+        "Makkasan"
+      ],
+      "underground": true,
+      "complexId": "makkasan"
+    },
+    {
+      "id": "BL20",
+      "lineId": "mrt-blue",
+      "code": "BL20",
+      "name": {
+        "en": "Phra Ram 9",
+        "th": "พระราม 9"
+      },
+      "lat": 13.75784,
+      "lng": 100.565348,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL19",
+      "lineId": "mrt-blue",
+      "code": "BL19",
+      "name": {
+        "en": "Thailand Cultural Centre",
+        "th": "ศูนย์วัฒนธรรมแห่งประเทศไทย"
+      },
+      "lat": 13.766104,
+      "lng": 100.570193,
+      "aliases": [
+        "Esplanade"
       ],
       "underground": true
+    },
+    {
+      "id": "BL18",
+      "lineId": "mrt-blue",
+      "code": "BL18",
+      "name": {
+        "en": "Huai Khwang",
+        "th": "ห้วยขวาง"
+      },
+      "lat": 13.778688,
+      "lng": 100.57366,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL17",
+      "lineId": "mrt-blue",
+      "code": "BL17",
+      "name": {
+        "en": "Sutthisan",
+        "th": "สุทธิสาร"
+      },
+      "lat": 13.789492,
+      "lng": 100.574165,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL16",
+      "lineId": "mrt-blue",
+      "code": "BL16",
+      "name": {
+        "en": "Ratchadaphisek",
+        "th": "รัชดาภิเษก"
+      },
+      "lat": 13.799001,
+      "lng": 100.574617,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL15",
+      "lineId": "mrt-blue",
+      "code": "BL15",
+      "name": {
+        "en": "Lat Phrao",
+        "th": "ลาดพร้าว"
+      },
+      "lat": 13.806546,
+      "lng": 100.572891,
+      "aliases": [],
+      "underground": true,
+      "complexId": "lat-phrao"
+    },
+    {
+      "id": "BL14",
+      "lineId": "mrt-blue",
+      "code": "BL14",
+      "name": {
+        "en": "Phahon Yothin",
+        "th": "พหลโยธิน"
+      },
+      "lat": 13.812961,
+      "lng": 100.561501,
+      "aliases": [],
+      "underground": true,
+      "complexId": "ha-yaek-lat-phrao"
+    },
+    {
+      "id": "BL13",
+      "lineId": "mrt-blue",
+      "code": "BL13",
+      "name": {
+        "en": "Chatuchak Park",
+        "th": "สวนจตุจักร"
+      },
+      "lat": 13.802996,
+      "lng": 100.553232,
+      "aliases": [
+        "Chatuchak Market",
+        "JJ Market",
+        "จตุจักร"
+      ],
+      "underground": true,
+      "complexId": "mo-chit"
+    },
+    {
+      "id": "BL12",
+      "lineId": "mrt-blue",
+      "code": "BL12",
+      "name": {
+        "en": "Kamphaeng Phet",
+        "th": "กำแพงเพชร"
+      },
+      "lat": 13.798043,
+      "lng": 100.547884,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL11",
+      "lineId": "mrt-blue",
+      "code": "BL11",
+      "name": {
+        "en": "Bang Sue",
+        "th": "บางซื่อ"
+      },
+      "lat": 13.802427,
+      "lng": 100.54106,
+      "aliases": [
+        "Bang Sue Grand Station"
+      ],
+      "underground": true,
+      "complexId": "krung-thep-aphiwat"
+    },
+    {
+      "id": "BL10",
+      "lineId": "mrt-blue",
+      "code": "BL10",
+      "name": {
+        "en": "Tao Poon",
+        "th": "เตาปูน"
+      },
+      "lat": 13.806198,
+      "lng": 100.530776,
+      "aliases": [],
+      "underground": true,
+      "complexId": "tao-poon"
+    },
+    {
+      "id": "BL09",
+      "lineId": "mrt-blue",
+      "code": "BL09",
+      "name": {
+        "en": "Bang Pho",
+        "th": "บางโพ"
+      },
+      "lat": 13.80645,
+      "lng": 100.521026,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL08",
+      "lineId": "mrt-blue",
+      "code": "BL08",
+      "name": {
+        "en": "Bang O",
+        "th": "บางอ้อ"
+      },
+      "lat": 13.799001,
+      "lng": 100.50976,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL07",
+      "lineId": "mrt-blue",
+      "code": "BL07",
+      "name": {
+        "en": "Bang Phlat",
+        "th": "บางพลัด"
+      },
+      "lat": 13.79242,
+      "lng": 100.504859,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL06",
+      "lineId": "mrt-blue",
+      "code": "BL06",
+      "name": {
+        "en": "Sirindhorn",
+        "th": "สิรินธร"
+      },
+      "lat": 13.783893,
+      "lng": 100.493306,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL05",
+      "lineId": "mrt-blue",
+      "code": "BL05",
+      "name": {
+        "en": "Bang Yi Khan",
+        "th": "บางยี่ขัน"
+      },
+      "lat": 13.777413,
+      "lng": 100.485231,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL04",
+      "lineId": "mrt-blue",
+      "code": "BL04",
+      "name": {
+        "en": "Bang Khun Non",
+        "th": "บางขุนนนท์"
+      },
+      "lat": 13.763344,
+      "lng": 100.473274,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL03",
+      "lineId": "mrt-blue",
+      "code": "BL03",
+      "name": {
+        "en": "Fai Chai",
+        "th": "ไฟฉาย"
+      },
+      "lat": 13.755796,
+      "lng": 100.469299,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL02",
+      "lineId": "mrt-blue",
+      "code": "BL02",
+      "name": {
+        "en": "Charan 13",
+        "th": "จรัญฯ 13"
+      },
+      "lat": 13.740179,
+      "lng": 100.470688,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "PP01",
+      "lineId": "mrt-purple",
+      "code": "PP01",
+      "name": {
+        "en": "Khlong Bang Phai",
+        "th": "คลองบางไผ่"
+      },
+      "lat": 13.89244,
+      "lng": 100.408285,
+      "aliases": []
+    },
+    {
+      "id": "PP02",
+      "lineId": "mrt-purple",
+      "code": "PP02",
+      "name": {
+        "en": "Talad Bang Yai",
+        "th": "ตลาดบางใหญ่"
+      },
+      "lat": 13.881018,
+      "lng": 100.409354,
+      "aliases": []
+    },
+    {
+      "id": "PP03",
+      "lineId": "mrt-purple",
+      "code": "PP03",
+      "name": {
+        "en": "Sam Yaek Bang Yai",
+        "th": "สามแยกบางใหญ่"
+      },
+      "lat": 13.874737,
+      "lng": 100.419357,
+      "aliases": []
+    },
+    {
+      "id": "PP04",
+      "lineId": "mrt-purple",
+      "code": "PP04",
+      "name": {
+        "en": "Bang Phlu",
+        "th": "บางพลู"
+      },
+      "lat": 13.875824,
+      "lng": 100.433798,
+      "aliases": []
+    },
+    {
+      "id": "PP05",
+      "lineId": "mrt-purple",
+      "code": "PP05",
+      "name": {
+        "en": "Bang Rak Yai",
+        "th": "บางรักใหญ่"
+      },
+      "lat": 13.876669,
+      "lng": 100.444934,
+      "aliases": []
+    },
+    {
+      "id": "PP06",
+      "lineId": "mrt-purple",
+      "code": "PP06",
+      "name": {
+        "en": "Bang Rak Noi Tha It",
+        "th": "บางรักน้อย-ท่าอิฐ"
+      },
+      "lat": 13.874866,
+      "lng": 100.455998,
+      "aliases": []
+    },
+    {
+      "id": "PP07",
+      "lineId": "mrt-purple",
+      "code": "PP07",
+      "name": {
+        "en": "Sai Ma",
+        "th": "ไทรม้า"
+      },
+      "lat": 13.870573,
+      "lng": 100.466711,
+      "aliases": []
+    },
+    {
+      "id": "PP08",
+      "lineId": "mrt-purple",
+      "code": "PP08",
+      "name": {
+        "en": "Phra Nang Klao Bridge",
+        "th": "สะพานพระนั่งเกล้า"
+      },
+      "lat": 13.870348,
+      "lng": 100.480126,
+      "aliases": []
+    },
+    {
+      "id": "PP09",
+      "lineId": "mrt-purple",
+      "code": "PP09",
+      "name": {
+        "en": "Yaek Nonthaburi 1",
+        "th": "แยกนนทบุรี 1"
+      },
+      "lat": 13.866011,
+      "lng": 100.494108,
+      "aliases": []
+    },
+    {
+      "id": "PP10",
+      "lineId": "mrt-purple",
+      "code": "PP10",
+      "name": {
+        "en": "Bang Krasor",
+        "th": "บางกระสอ"
+      },
+      "lat": 13.861714,
+      "lng": 100.504668,
+      "aliases": []
+    },
+    {
+      "id": "PP11",
+      "lineId": "mrt-purple",
+      "code": "PP11",
+      "name": {
+        "en": "Nonthaburi Civic Center",
+        "th": "ศูนย์ราชการนนทบุรี"
+      },
+      "lat": 13.860233,
+      "lng": 100.513072,
+      "aliases": [],
+      "complexId": "nonthaburi-civic-center"
+    },
+    {
+      "id": "PP12",
+      "lineId": "mrt-purple",
+      "code": "PP12",
+      "name": {
+        "en": "Ministry of Public Health",
+        "th": "กระทรวงสาธารณสุข"
+      },
+      "lat": 13.848499,
+      "lng": 100.514776,
+      "aliases": []
+    },
+    {
+      "id": "PP13",
+      "lineId": "mrt-purple",
+      "code": "PP13",
+      "name": {
+        "en": "Yaek Tiwanon",
+        "th": "แยกติวานนท์"
+      },
+      "lat": 13.839575,
+      "lng": 100.515011,
+      "aliases": []
+    },
+    {
+      "id": "PP14",
+      "lineId": "mrt-purple",
+      "code": "PP14",
+      "name": {
+        "en": "Wong Sawang",
+        "th": "วงศ์สว่าง"
+      },
+      "lat": 13.829919,
+      "lng": 100.526532,
+      "aliases": []
+    },
+    {
+      "id": "PP15",
+      "lineId": "mrt-purple",
+      "code": "PP15",
+      "name": {
+        "en": "Bang Son",
+        "th": "บางซ่อน"
+      },
+      "lat": 13.820087,
+      "lng": 100.532521,
+      "aliases": [],
+      "complexId": "bang-son"
+    },
+    {
+      "id": "PP16",
+      "lineId": "mrt-purple",
+      "code": "PP16",
+      "name": {
+        "en": "Tao Poon",
+        "th": "เตาปูน"
+      },
+      "lat": 13.80609,
+      "lng": 100.530849,
+      "aliases": [],
+      "complexId": "tao-poon"
+    },
+    {
+      "id": "YL01",
+      "lineId": "mrt-yellow",
+      "code": "YL01",
+      "name": {
+        "en": "Lat Phrao",
+        "th": "ลาดพร้าว"
+      },
+      "lat": 13.806991,
+      "lng": 100.574808,
+      "aliases": [],
+      "complexId": "lat-phrao"
+    },
+    {
+      "id": "YL02",
+      "lineId": "mrt-yellow",
+      "code": "YL02",
+      "name": {
+        "en": "Phawana",
+        "th": "ภาวนา"
+      },
+      "lat": 13.800171,
+      "lng": 100.584217,
+      "aliases": []
+    },
+    {
+      "id": "YL03",
+      "lineId": "mrt-yellow",
+      "code": "YL03",
+      "name": {
+        "en": "Chok Chai 4",
+        "th": "โชคชัย 4"
+      },
+      "lat": 13.794431,
+      "lng": 100.594465,
+      "aliases": []
+    },
+    {
+      "id": "YL04",
+      "lineId": "mrt-yellow",
+      "code": "YL04",
+      "name": {
+        "en": "Lat Phrao 71",
+        "th": "ลาดพร้าว 71"
+      },
+      "lat": 13.787103,
+      "lng": 100.60759,
+      "aliases": []
+    },
+    {
+      "id": "YL05",
+      "lineId": "mrt-yellow",
+      "code": "YL05",
+      "name": {
+        "en": "Lat Phrao 83",
+        "th": "ลาดพร้าว 83"
+      },
+      "lat": 13.783753,
+      "lng": 100.613605,
+      "aliases": []
+    },
+    {
+      "id": "YL06",
+      "lineId": "mrt-yellow",
+      "code": "YL06",
+      "name": {
+        "en": "Mahat Thai",
+        "th": "มหาดไทย"
+      },
+      "lat": 13.778377,
+      "lng": 100.623187,
+      "aliases": []
+    },
+    {
+      "id": "YL07",
+      "lineId": "mrt-yellow",
+      "code": "YL07",
+      "name": {
+        "en": "Lat Phrao 101",
+        "th": "ลาดพร้าว 101"
+      },
+      "lat": 13.774678,
+      "lng": 100.629803,
+      "aliases": []
+    },
+    {
+      "id": "YL08",
+      "lineId": "mrt-yellow",
+      "code": "YL08",
+      "name": {
+        "en": "Bang Kapi",
+        "th": "บางกะปิ"
+      },
+      "lat": 13.769098,
+      "lng": 100.639756,
+      "aliases": []
+    },
+    {
+      "id": "YL09",
+      "lineId": "mrt-yellow",
+      "code": "YL09",
+      "name": {
+        "en": "Yaek Lam Sali",
+        "th": "แยกลำสาลี"
+      },
+      "lat": 13.761844,
+      "lng": 100.645552,
+      "aliases": []
+    },
+    {
+      "id": "YL10",
+      "lineId": "mrt-yellow",
+      "code": "YL10",
+      "name": {
+        "en": "Si Kritha",
+        "th": "ศรีกรีฑา"
+      },
+      "lat": 13.750433,
+      "lng": 100.644812,
+      "aliases": []
+    },
+    {
+      "id": "YL11",
+      "lineId": "mrt-yellow",
+      "code": "YL11",
+      "name": {
+        "en": "Hua Mak",
+        "th": "หัวหมาก"
+      },
+      "lat": 13.736148,
+      "lng": 100.641138,
+      "aliases": [],
+      "complexId": "hua-mak"
+    },
+    {
+      "id": "YL12",
+      "lineId": "mrt-yellow",
+      "code": "YL12",
+      "name": {
+        "en": "Kalantan",
+        "th": "กลันตัน"
+      },
+      "lat": 13.725343,
+      "lng": 100.641796,
+      "aliases": []
+    },
+    {
+      "id": "YL13",
+      "lineId": "mrt-yellow",
+      "code": "YL13",
+      "name": {
+        "en": "Si Nut",
+        "th": "ศรีนุช"
+      },
+      "lat": 13.711144,
+      "lng": 100.644158,
+      "aliases": []
+    },
+    {
+      "id": "YL14",
+      "lineId": "mrt-yellow",
+      "code": "YL14",
+      "name": {
+        "en": "Srinagarindra 38",
+        "th": "ศรีนครินทร์ 38"
+      },
+      "lat": 13.701115,
+      "lng": 100.646484,
+      "aliases": []
+    },
+    {
+      "id": "YL15",
+      "lineId": "mrt-yellow",
+      "code": "YL15",
+      "name": {
+        "en": "Suan Luang Rama IX",
+        "th": "สวนหลวง ร.9"
+      },
+      "lat": 13.690864,
+      "lng": 100.647103,
+      "aliases": []
+    },
+    {
+      "id": "YL16",
+      "lineId": "mrt-yellow",
+      "code": "YL16",
+      "name": {
+        "en": "Si Udom",
+        "th": "ศรีอุดม"
+      },
+      "lat": 13.676638,
+      "lng": 100.646171,
+      "aliases": []
+    },
+    {
+      "id": "YL17",
+      "lineId": "mrt-yellow",
+      "code": "YL17",
+      "name": {
+        "en": "Si Iam",
+        "th": "ศรีเอี่ยม"
+      },
+      "lat": 13.667663,
+      "lng": 100.645081,
+      "aliases": []
+    },
+    {
+      "id": "YL18",
+      "lineId": "mrt-yellow",
+      "code": "YL18",
+      "name": {
+        "en": "Si La Salle",
+        "th": "ศรีลาซาล"
+      },
+      "lat": 13.654958,
+      "lng": 100.642136,
+      "aliases": []
+    },
+    {
+      "id": "YL19",
+      "lineId": "mrt-yellow",
+      "code": "YL19",
+      "name": {
+        "en": "Si Bearing",
+        "th": "ศรีแบริ่ง"
+      },
+      "lat": 13.643471,
+      "lng": 100.636241,
+      "aliases": []
+    },
+    {
+      "id": "YL20",
+      "lineId": "mrt-yellow",
+      "code": "YL20",
+      "name": {
+        "en": "Si Dan",
+        "th": "ศรีด่าน"
+      },
+      "lat": 13.633125,
+      "lng": 100.630104,
+      "aliases": []
+    },
+    {
+      "id": "YL21",
+      "lineId": "mrt-yellow",
+      "code": "YL21",
+      "name": {
+        "en": "Si Thepha",
+        "th": "ศรีเทพา"
+      },
+      "lat": 13.629879,
+      "lng": 100.622682,
+      "aliases": []
+    },
+    {
+      "id": "YL22",
+      "lineId": "mrt-yellow",
+      "code": "YL22",
+      "name": {
+        "en": "Thipphawan",
+        "th": "ทิพวัล"
+      },
+      "lat": 13.636736,
+      "lng": 100.609916,
+      "aliases": []
+    },
+    {
+      "id": "YL23",
+      "lineId": "mrt-yellow",
+      "code": "YL23",
+      "name": {
+        "en": "Samrong",
+        "th": "สำโรง"
+      },
+      "lat": 13.645044,
+      "lng": 100.596616,
+      "aliases": [],
+      "complexId": "samrong"
+    },
+    {
+      "id": "PK01",
+      "lineId": "mrt-pink",
+      "code": "PK01",
+      "name": {
+        "en": "Nonthaburi Civic Center",
+        "th": "ศูนย์ราชการนนทบุรี"
+      },
+      "lat": 13.8597,
+      "lng": 100.518106,
+      "aliases": [],
+      "complexId": "nonthaburi-civic-center"
+    },
+    {
+      "id": "PK02",
+      "lineId": "mrt-pink",
+      "code": "PK02",
+      "name": {
+        "en": "Khae Rai",
+        "th": "แคราย"
+      },
+      "lat": 13.86264,
+      "lng": 100.520642,
+      "aliases": []
+    },
+    {
+      "id": "PK03",
+      "lineId": "mrt-pink",
+      "code": "PK03",
+      "name": {
+        "en": "Sanambin Nam",
+        "th": "สนามบินน้ำ"
+      },
+      "lat": 13.8741,
+      "lng": 100.516307,
+      "aliases": []
+    },
+    {
+      "id": "PK04",
+      "lineId": "mrt-pink",
+      "code": "PK04",
+      "name": {
+        "en": "Samakkhi",
+        "th": "สามัคคี"
+      },
+      "lat": 13.889258,
+      "lng": 100.510563,
+      "aliases": []
+    },
+    {
+      "id": "PK05",
+      "lineId": "mrt-pink",
+      "code": "PK05",
+      "name": {
+        "en": "Royal Irrigation Department",
+        "th": "กรมชลประทาน"
+      },
+      "lat": 13.898537,
+      "lng": 100.507079,
+      "aliases": []
+    },
+    {
+      "id": "PK06",
+      "lineId": "mrt-pink",
+      "code": "PK06",
+      "name": {
+        "en": "Yaek Pak Kret",
+        "th": "แยกปากเกร็ด"
+      },
+      "lat": 13.906148,
+      "lng": 100.5054,
+      "aliases": []
+    },
+    {
+      "id": "PK07",
+      "lineId": "mrt-pink",
+      "code": "PK07",
+      "name": {
+        "en": "Pak Kret Bypass",
+        "th": "เลี่ยงเมืองปากเกร็ด"
+      },
+      "lat": 13.906477,
+      "lng": 100.515558,
+      "aliases": []
+    },
+    {
+      "id": "PK08",
+      "lineId": "mrt-pink",
+      "code": "PK08",
+      "name": {
+        "en": "Chaeng Watthana-Pak Kret 28",
+        "th": "แจ้งวัฒนะ-ปากเกร็ด 28"
+      },
+      "lat": 13.904138,
+      "lng": 100.529267,
+      "aliases": []
+    },
+    {
+      "id": "PK09",
+      "lineId": "mrt-pink",
+      "code": "PK09",
+      "name": {
+        "en": "Si Rat",
+        "th": "ศรีรัช"
+      },
+      "lat": 13.900635,
+      "lng": 100.540031,
+      "aliases": []
+    },
+    {
+      "id": "PK10",
+      "lineId": "mrt-pink",
+      "code": "PK10",
+      "name": {
+        "en": "Muang Thong Thani",
+        "th": "เมืองทองธานี"
+      },
+      "lat": 13.897398,
+      "lng": 100.548436,
+      "aliases": []
+    },
+    {
+      "id": "PK11",
+      "lineId": "mrt-pink",
+      "code": "PK11",
+      "name": {
+        "en": "Chaeng Watthana 14",
+        "th": "แจ้งวัฒนะ 14"
+      },
+      "lat": 13.893283,
+      "lng": 100.560143,
+      "aliases": []
+    },
+    {
+      "id": "PK12",
+      "lineId": "mrt-pink",
+      "code": "PK12",
+      "name": {
+        "en": "Government Complex",
+        "th": "ศูนย์ราชการเฉลิมพระเกียรติ"
+      },
+      "lat": 13.890753,
+      "lng": 100.567342,
+      "aliases": []
+    },
+    {
+      "id": "PK13",
+      "lineId": "mrt-pink",
+      "code": "PK13",
+      "name": {
+        "en": "National Telecom",
+        "th": "โทรคมนาคมแห่งชาติ"
+      },
+      "lat": 13.887563,
+      "lng": 100.575709,
+      "aliases": []
+    },
+    {
+      "id": "PK14",
+      "lineId": "mrt-pink",
+      "code": "PK14",
+      "name": {
+        "en": "Lak Si",
+        "th": "หลักสี่"
+      },
+      "lat": 13.884049,
+      "lng": 100.582681,
+      "aliases": [],
+      "complexId": "lak-si"
+    },
+    {
+      "id": "PK15",
+      "lineId": "mrt-pink",
+      "code": "PK15",
+      "name": {
+        "en": "Rajabhat Phranakhon",
+        "th": "ราชภัฏพระนคร"
+      },
+      "lat": 13.879928,
+      "lng": 100.589283,
+      "aliases": []
+    },
+    {
+      "id": "PK16",
+      "lineId": "mrt-pink",
+      "code": "PK16",
+      "name": {
+        "en": "Wat Phra Sri Mahathat",
+        "th": "วัดพระศรีมหาธาตุ"
+      },
+      "lat": 13.874461,
+      "lng": 100.597268,
+      "aliases": [],
+      "complexId": "wat-phra-sri-mahathat"
+    },
+    {
+      "id": "PK17",
+      "lineId": "mrt-pink",
+      "code": "PK17",
+      "name": {
+        "en": "Ram Inthra 3",
+        "th": "รามอินทรา 3"
+      },
+      "lat": 13.870939,
+      "lng": 100.602604,
+      "aliases": []
+    },
+    {
+      "id": "PK18",
+      "lineId": "mrt-pink",
+      "code": "PK18",
+      "name": {
+        "en": "Lat Pla Khao",
+        "th": "ลาดปลาเค้า"
+      },
+      "lat": 13.862778,
+      "lng": 100.617802,
+      "aliases": []
+    },
+    {
+      "id": "PK19",
+      "lineId": "mrt-pink",
+      "code": "PK19",
+      "name": {
+        "en": "Ram Inthra Kor Mor 4",
+        "th": "รามอินทรา ก.ม.4"
+      },
+      "lat": 13.858291,
+      "lng": 100.626119,
+      "aliases": []
+    },
+    {
+      "id": "PK20",
+      "lineId": "mrt-pink",
+      "code": "PK20",
+      "name": {
+        "en": "Maiyalap",
+        "th": "มัยลาภ"
+      },
+      "lat": 13.855001,
+      "lng": 100.632213,
+      "aliases": []
+    },
+    {
+      "id": "PK21",
+      "lineId": "mrt-pink",
+      "code": "PK21",
+      "name": {
+        "en": "Vacharaphol",
+        "th": "วัชรพล"
+      },
+      "lat": 13.84925,
+      "lng": 100.642869,
+      "aliases": []
+    },
+    {
+      "id": "PK22",
+      "lineId": "mrt-pink",
+      "code": "PK22",
+      "name": {
+        "en": "Ram Inthra Kor Mor 6",
+        "th": "รามอินทรา ก.ม.6"
+      },
+      "lat": 13.845243,
+      "lng": 100.650234,
+      "aliases": []
+    },
+    {
+      "id": "PK23",
+      "lineId": "mrt-pink",
+      "code": "PK23",
+      "name": {
+        "en": "Khu Bon",
+        "th": "คู้บอน"
+      },
+      "lat": 13.840609,
+      "lng": 100.658781,
+      "aliases": []
+    },
+    {
+      "id": "PK24",
+      "lineId": "mrt-pink",
+      "code": "PK24",
+      "name": {
+        "en": "Ram Inthra Kor Mor 9",
+        "th": "รามอินทรา ก.ม.9"
+      },
+      "lat": 13.833766,
+      "lng": 100.667563,
+      "aliases": []
+    },
+    {
+      "id": "PK25",
+      "lineId": "mrt-pink",
+      "code": "PK25",
+      "name": {
+        "en": "Outer Ring Road-Ram Inthra",
+        "th": "วงแหวนรามอินทรา"
+      },
+      "lat": 13.82444,
+      "lng": 100.677195,
+      "aliases": []
+    },
+    {
+      "id": "PK26",
+      "lineId": "mrt-pink",
+      "code": "PK26",
+      "name": {
+        "en": "Nopparat",
+        "th": "นพรัตน์"
+      },
+      "lat": 13.81652,
+      "lng": 100.685641,
+      "aliases": []
+    },
+    {
+      "id": "PK27",
+      "lineId": "mrt-pink",
+      "code": "PK27",
+      "name": {
+        "en": "Bang Chan",
+        "th": "บางชัน"
+      },
+      "lat": 13.812702,
+      "lng": 100.702928,
+      "aliases": []
+    },
+    {
+      "id": "PK28",
+      "lineId": "mrt-pink",
+      "code": "PK28",
+      "name": {
+        "en": "Setthabutbamphen",
+        "th": "เศรษฐบุตรบำเพ็ญ"
+      },
+      "lat": 13.812678,
+      "lng": 100.712628,
+      "aliases": []
+    },
+    {
+      "id": "PK29",
+      "lineId": "mrt-pink",
+      "code": "PK29",
+      "name": {
+        "en": "Min Buri Market",
+        "th": "ตลาดมีนบุรี"
+      },
+      "lat": 13.812493,
+      "lng": 100.725833,
+      "aliases": []
+    },
+    {
+      "id": "PK30",
+      "lineId": "mrt-pink",
+      "code": "PK30",
+      "name": {
+        "en": "Min Buri",
+        "th": "มีนบุรี"
+      },
+      "lat": 13.808402,
+      "lng": 100.732674,
+      "aliases": []
+    },
+    {
+      "id": "MT01",
+      "lineId": "mrt-pink",
+      "code": "MT01",
+      "name": {
+        "en": "Impact Muang Thong Thani",
+        "th": "อิมแพ็คเมืองทองธานี"
+      },
+      "lat": 13.910445,
+      "lng": 100.544248,
+      "aliases": [
+        "Impact Arena",
+        "Impact Challenger",
+        "อิมแพ็ค"
+      ]
+    },
+    {
+      "id": "MT02",
+      "lineId": "mrt-pink",
+      "code": "MT02",
+      "name": {
+        "en": "Lake Muang Thong Thani",
+        "th": "ทะเลสาบเมืองทองธานี"
+      },
+      "lat": 13.918379,
+      "lng": 100.545652,
+      "aliases": []
     },
     {
       "id": "A8",
@@ -692,8 +2884,8 @@
         "en": "Phaya Thai",
         "th": "พญาไท"
       },
-      "lat": 13.7566,
-      "lng": 100.5349,
+      "lat": 13.75683,
+      "lng": 100.53449,
       "aliases": [
         "Phayathai",
         "Airport Link City Terminal"
@@ -708,8 +2900,8 @@
         "en": "Ratchaprarop",
         "th": "ราชปรารภ"
       },
-      "lat": 13.7551,
-      "lng": 100.5418,
+      "lat": 13.755068,
+      "lng": 100.542324,
       "aliases": []
     },
     {
@@ -720,8 +2912,8 @@
         "en": "Makkasan",
         "th": "มักกะสัน"
       },
-      "lat": 13.7509,
-      "lng": 100.5613,
+      "lat": 13.750749,
+      "lng": 100.562194,
       "aliases": [
         "Makkasan City Air Terminal"
       ],
@@ -735,8 +2927,8 @@
         "en": "Ramkhamhaeng",
         "th": "รามคำแหง"
       },
-      "lat": 13.743,
-      "lng": 100.6005,
+      "lat": 13.742973,
+      "lng": 100.600618,
       "aliases": []
     },
     {
@@ -747,9 +2939,10 @@
         "en": "Hua Mak",
         "th": "หัวหมาก"
       },
-      "lat": 13.7379,
-      "lng": 100.6455,
-      "aliases": []
+      "lat": 13.73806,
+      "lng": 100.645878,
+      "aliases": [],
+      "complexId": "hua-mak"
     },
     {
       "id": "A3",
@@ -759,8 +2952,8 @@
         "en": "Ban Thap Chang",
         "th": "บ้านทับช้าง"
       },
-      "lat": 13.7327,
-      "lng": 100.6913,
+      "lat": 13.732915,
+      "lng": 100.690819,
       "aliases": []
     },
     {
@@ -771,8 +2964,8 @@
         "en": "Lat Krabang",
         "th": "ลาดกระบัง"
       },
-      "lat": 13.7277,
-      "lng": 100.7486,
+      "lat": 13.727708,
+      "lng": 100.74932,
       "aliases": []
     },
     {
@@ -783,8 +2976,8 @@
         "en": "Suvarnabhumi",
         "th": "สุวรรณภูมิ"
       },
-      "lat": 13.6981,
-      "lng": 100.7522,
+      "lat": 13.694297,
+      "lng": 100.75134,
       "aliases": [
         "Airport",
         "Suvarnabhumi Airport",
@@ -792,6 +2985,190 @@
         "สนามบิน",
         "สนามบินสุวรรณภูมิ"
       ]
+    },
+    {
+      "id": "RN01",
+      "lineId": "srt-dark-red",
+      "code": "RN01",
+      "name": {
+        "en": "Krung Thep Aphiwat (Bang Sue)",
+        "th": "กรุงเทพอภิวัฒน์"
+      },
+      "lat": 13.804043,
+      "lng": 100.541316,
+      "aliases": [
+        "Bang Sue Grand Station",
+        "Krung Thep Aphiwat Central Terminal",
+        "สถานีกลางบางซื่อ"
+      ],
+      "complexId": "krung-thep-aphiwat"
+    },
+    {
+      "id": "RN02",
+      "lineId": "srt-dark-red",
+      "code": "RN02",
+      "name": {
+        "en": "Chatuchak",
+        "th": "จตุจักร"
+      },
+      "lat": 13.826645,
+      "lng": 100.549424,
+      "aliases": []
+    },
+    {
+      "id": "RN03",
+      "lineId": "srt-dark-red",
+      "code": "RN03",
+      "name": {
+        "en": "Wat Samian Nari",
+        "th": "วัดเสมียนนารี"
+      },
+      "lat": 13.841626,
+      "lng": 100.557449,
+      "aliases": []
+    },
+    {
+      "id": "RN04",
+      "lineId": "srt-dark-red",
+      "code": "RN04",
+      "name": {
+        "en": "Bang Khen",
+        "th": "บางเขน"
+      },
+      "lat": 13.849392,
+      "lng": 100.561619,
+      "aliases": []
+    },
+    {
+      "id": "RN05",
+      "lineId": "srt-dark-red",
+      "code": "RN05",
+      "name": {
+        "en": "Thung Song Hong",
+        "th": "ทุ่งสองห้อง"
+      },
+      "lat": 13.860232,
+      "lng": 100.567479,
+      "aliases": []
+    },
+    {
+      "id": "RN06",
+      "lineId": "srt-dark-red",
+      "code": "RN06",
+      "name": {
+        "en": "Lak Si",
+        "th": "หลักสี่"
+      },
+      "lat": 13.886341,
+      "lng": 100.581886,
+      "aliases": [],
+      "complexId": "lak-si"
+    },
+    {
+      "id": "RN07",
+      "lineId": "srt-dark-red",
+      "code": "RN07",
+      "name": {
+        "en": "Kan Kheha",
+        "th": "การเคหะ"
+      },
+      "lat": 13.898683,
+      "lng": 100.588823,
+      "aliases": []
+    },
+    {
+      "id": "RN08",
+      "lineId": "srt-dark-red",
+      "code": "RN08",
+      "name": {
+        "en": "Don Mueang",
+        "th": "ดอนเมือง"
+      },
+      "lat": 13.914751,
+      "lng": 100.597757,
+      "aliases": [
+        "Don Mueang Airport",
+        "DMK",
+        "สนามบินดอนเมือง"
+      ]
+    },
+    {
+      "id": "RN09",
+      "lineId": "srt-dark-red",
+      "code": "RN09",
+      "name": {
+        "en": "Lak Hok (Rangsit University)",
+        "th": "หลักหก"
+      },
+      "lat": 13.965721,
+      "lng": 100.605355,
+      "aliases": []
+    },
+    {
+      "id": "RN10",
+      "lineId": "srt-dark-red",
+      "code": "RN10",
+      "name": {
+        "en": "Rangsit",
+        "th": "รังสิต"
+      },
+      "lat": 13.990543,
+      "lng": 100.60214,
+      "aliases": []
+    },
+    {
+      "id": "RW01",
+      "lineId": "srt-light-red",
+      "code": "RW01",
+      "name": {
+        "en": "Krung Thep Aphiwat",
+        "th": "กรุงเทพอภิวัฒน์"
+      },
+      "lat": 13.803836,
+      "lng": 100.541858,
+      "aliases": [
+        "Bang Sue Grand Station",
+        "Krung Thep Aphiwat Central Terminal",
+        "สถานีกลางบางซื่อ"
+      ],
+      "complexId": "krung-thep-aphiwat"
+    },
+    {
+      "id": "RW02",
+      "lineId": "srt-light-red",
+      "code": "RW02",
+      "name": {
+        "en": "Bang Son",
+        "th": "บางซ่อน"
+      },
+      "lat": 13.822113,
+      "lng": 100.534211,
+      "aliases": [],
+      "complexId": "bang-son"
+    },
+    {
+      "id": "RW05",
+      "lineId": "srt-light-red",
+      "code": "RW05",
+      "name": {
+        "en": "Bang Bamru",
+        "th": "บางบำหรุ"
+      },
+      "lat": 13.792139,
+      "lng": 100.477464,
+      "aliases": []
+    },
+    {
+      "id": "RW06",
+      "lineId": "srt-light-red",
+      "code": "RW06",
+      "name": {
+        "en": "Taling Chan",
+        "th": "ตลิ่งชัน"
+      },
+      "lat": 13.789258,
+      "lng": 100.440071,
+      "aliases": []
     }
   ],
   "complexes": [
@@ -804,6 +3181,17 @@
       "stationIds": [
         "N8",
         "BL13"
+      ]
+    },
+    {
+      "id": "ha-yaek-lat-phrao",
+      "name": {
+        "en": "Ha Yaek Lat Phrao / Phahon Yothin",
+        "th": "ห้าแยกลาดพร้าว / พหลโยธิน"
+      },
+      "stationIds": [
+        "N9",
+        "BL14"
       ]
     },
     {
@@ -842,12 +3230,56 @@
     {
       "id": "sala-daeng",
       "name": {
-        "en": "Sala Daeng / Silom",
+        "en": "Sala Daeng / Si Lom",
         "th": "ศาลาแดง / สีลม"
       },
       "stationIds": [
         "S2",
         "BL26"
+      ]
+    },
+    {
+      "id": "krung-thon-buri",
+      "name": {
+        "en": "Krung Thon Buri",
+        "th": "กรุงธนบุรี"
+      },
+      "stationIds": [
+        "S7",
+        "G1"
+      ]
+    },
+    {
+      "id": "bang-wa",
+      "name": {
+        "en": "Bang Wa",
+        "th": "บางหว้า"
+      },
+      "stationIds": [
+        "S12",
+        "BL34"
+      ]
+    },
+    {
+      "id": "samrong",
+      "name": {
+        "en": "Samrong",
+        "th": "สำโรง"
+      },
+      "stationIds": [
+        "E15",
+        "YL23"
+      ]
+    },
+    {
+      "id": "wat-phra-sri-mahathat",
+      "name": {
+        "en": "Wat Phra Sri Mahathat",
+        "th": "วัดพระศรีมหาธาตุ"
+      },
+      "stationIds": [
+        "N17",
+        "PK16"
       ]
     },
     {
@@ -860,6 +3292,84 @@
         "A6",
         "BL21"
       ]
+    },
+    {
+      "id": "lat-phrao",
+      "name": {
+        "en": "Lat Phrao",
+        "th": "ลาดพร้าว"
+      },
+      "stationIds": [
+        "BL15",
+        "YL01"
+      ]
+    },
+    {
+      "id": "hua-mak",
+      "name": {
+        "en": "Hua Mak",
+        "th": "หัวหมาก"
+      },
+      "stationIds": [
+        "A4",
+        "YL11"
+      ]
+    },
+    {
+      "id": "tao-poon",
+      "name": {
+        "en": "Tao Poon",
+        "th": "เตาปูน"
+      },
+      "stationIds": [
+        "BL10",
+        "PP16"
+      ]
+    },
+    {
+      "id": "krung-thep-aphiwat",
+      "name": {
+        "en": "Krung Thep Aphiwat / Bang Sue",
+        "th": "กรุงเทพอภิวัฒน์ / บางซื่อ"
+      },
+      "stationIds": [
+        "RN01",
+        "RW01",
+        "BL11"
+      ]
+    },
+    {
+      "id": "bang-son",
+      "name": {
+        "en": "Bang Son",
+        "th": "บางซ่อน"
+      },
+      "stationIds": [
+        "PP15",
+        "RW02"
+      ]
+    },
+    {
+      "id": "nonthaburi-civic-center",
+      "name": {
+        "en": "Nonthaburi Civic Center",
+        "th": "ศูนย์ราชการนนทบุรี"
+      },
+      "stationIds": [
+        "PP11",
+        "PK01"
+      ]
+    },
+    {
+      "id": "lak-si",
+      "name": {
+        "en": "Lak Si",
+        "th": "หลักสี่"
+      },
+      "stationIds": [
+        "PK14",
+        "RN06"
+      ]
     }
   ],
   "transfers": [
@@ -867,6 +3377,12 @@
       "from": "N8",
       "to": "BL13",
       "walkMinutes": 5,
+      "sameFareSystem": false
+    },
+    {
+      "from": "N9",
+      "to": "BL14",
+      "walkMinutes": 6,
       "sameFareSystem": false
     },
     {
@@ -894,9 +3410,87 @@
       "sameFareSystem": false
     },
     {
+      "from": "S7",
+      "to": "G1",
+      "walkMinutes": 4,
+      "sameFareSystem": false
+    },
+    {
+      "from": "S12",
+      "to": "BL34",
+      "walkMinutes": 5,
+      "sameFareSystem": false
+    },
+    {
+      "from": "E15",
+      "to": "YL23",
+      "walkMinutes": 5,
+      "sameFareSystem": false
+    },
+    {
+      "from": "N17",
+      "to": "PK16",
+      "walkMinutes": 5,
+      "sameFareSystem": false
+    },
+    {
       "from": "A6",
       "to": "BL21",
       "walkMinutes": 6,
+      "sameFareSystem": false
+    },
+    {
+      "from": "BL15",
+      "to": "YL01",
+      "walkMinutes": 5,
+      "sameFareSystem": false
+    },
+    {
+      "from": "A4",
+      "to": "YL11",
+      "walkMinutes": 6,
+      "sameFareSystem": false
+    },
+    {
+      "from": "BL10",
+      "to": "PP16",
+      "walkMinutes": 3,
+      "sameFareSystem": false
+    },
+    {
+      "from": "RN01",
+      "to": "RW01",
+      "walkMinutes": 2,
+      "sameFareSystem": true
+    },
+    {
+      "from": "RN01",
+      "to": "BL11",
+      "walkMinutes": 7,
+      "sameFareSystem": false
+    },
+    {
+      "from": "RW01",
+      "to": "BL11",
+      "walkMinutes": 7,
+      "sameFareSystem": false
+    },
+    {
+      "from": "PP15",
+      "to": "RW02",
+      "walkMinutes": 5,
+      "sameFareSystem": false
+    },
+    {
+      "from": "PP11",
+      "to": "PK01",
+      "walkMinutes": 4,
+      "sameFareSystem": false
+    },
+    {
+      "from": "PK14",
+      "to": "RN06",
+      "walkMinutes": 5,
       "sameFareSystem": false
     }
   ]

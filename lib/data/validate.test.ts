@@ -46,7 +46,7 @@ describe("validateRailData", () => {
 
   it("flags overlapping fare periods for the same fareGroup", () => {
     const d = clone(seed);
-    d.fares[0]!.effectiveTo = "2027-06-01";
+    d.fares.push({ ...clone(d.fares[0]!), id: "copy", effectiveFrom: "2026-01-01" });
     expect(errorsOf(d)).toContainEqual(expect.stringContaining("overlap for fareGroup"));
   });
 

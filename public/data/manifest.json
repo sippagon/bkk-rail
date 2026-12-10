@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "dataVersion": "2026-12-10.1",
-  "updatedAt": "2026-12-10T08:00:00Z",
+  "dataVersion": "2026-12-10.6",
+  "updatedAt": "2026-12-10T12:00:00Z",
   "settings": {
     "transferPenaltyMinutes": 4
   },
@@ -11,8 +11,14 @@
     "diagram": "diagram.json",
     "payments": "payments.json",
     "fares": [
-      "fares/2025-10-01_current.json",
-      "fares/2027-01-01_unified.json"
+      "fares/2010-08-23_arl.json",
+      "fares/2016-08-06_mrt-purple.json",
+      "fares/2021-11-29_srt-red.json",
+      "fares/2023-07-03_mrt-yellow.json",
+      "fares/2024-01-07_mrt-pink.json",
+      "fares/2025-11-01_bts-green.json",
+      "fares/2026-01-01_bts-gold.json",
+      "fares/2026-07-03_mrt-blue.json"
     ]
   }
 }

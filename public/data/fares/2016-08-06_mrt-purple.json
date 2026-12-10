@@ -1,0 +1,39 @@
+{
+  "id": "mrt-purple",
+  "name": {
+    "en": "MRT Purple Line fares",
+    "th": "ค่าโดยสารรถไฟฟ้าสายสีม่วง"
+  },
+  "effectiveFrom": "2016-08-06",
+  "effectiveTo": null,
+  "source": "Range 14–42: https://mapa-metro.com/en/thailand/bangkok/bangkok-skytrain-mrt-map.htm · per-station steps estimated",
+  "placeholder": true,
+  "riderTypes": [
+    "standard"
+  ],
+  "products": [
+    {
+      "fareGroup": "mrt-purple",
+      "rule": {
+        "type": "stationCountTable",
+        "table": [
+          14,
+          14,
+          17,
+          20,
+          23,
+          25,
+          27,
+          29,
+          32,
+          34,
+          36,
+          38,
+          40,
+          42
+        ],
+        "maxFare": 42
+      }
+    }
+  ]
+}

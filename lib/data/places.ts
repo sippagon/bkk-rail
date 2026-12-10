@@ -73,3 +73,8 @@ export function indexNetwork(network: Network): NetworkIndex {
 export function lineSlug(line: Line): string {
   return slugify(line.name.en);
 }
+
+/** Every station of a line: the main path, then branch-only stations (e.g. Pink Line MT01, MT02). */
+export function lineStationIds(line: Line): string[] {
+  return [...line.stations, ...line.extraPaths.flat().filter((id) => !line.stations.includes(id))].filter((id, i, a) => a.indexOf(id) === i);
+}

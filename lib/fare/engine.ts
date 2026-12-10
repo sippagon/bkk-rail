@@ -1,7 +1,9 @@
 import { bangkokDate, isActiveOn } from "../date";
 import type { FareScheme, I18n, Line, RiderAdjustment, RiderType, Station, TripRule } from "../data/schema";
+import { haversineMeters } from "../geo";
 import type { Route } from "../routing/dijkstra";
-import { priceSegment } from "./rules";
+import { pairValue } from "../routing/graph";
+import { priceSegment, roundBy } from "./rules";
 
 export type FareData = { fares: FareScheme[]; lines: Map<string, Line>; stations: Map<string, Station> };
 
@@ -40,10 +42,32 @@ function activeScheme(fares: FareScheme[], fareGroup: string, date: string): Far
   return fares.find((f) => isActiveOn(date, f.effectiveFrom, f.effectiveTo) && f.products.some((p) => p.fareGroup === fareGroup));
 }
 
+/** Track km of the legs: the line's segmentKm where given, else straight-line distance between stations. */
+function trackKm(legs: Route["legs"], data: FareData): number | null {
+  let km = 0;
+  for (const leg of legs) {
+    const line = data.lines.get(leg.lineId);
+    for (let i = 0; i < leg.stationIds.length - 1; i++) {
+      const a = leg.stationIds[i]!;
+      const b = leg.stationIds[i + 1]!;
+      const given = line && pairValue(line.segmentKm, a, b);
+      if (given !== undefined) {
+        km += given;
+        continue;
+      }
+      const sa = data.stations.get(a);
+      const sb = data.stations.get(b);
+      if (!sa || !sb) return null;
+      km += haversineMeters([sa.lng, sa.lat], [sb.lng, sb.lat]) / 1000;
+    }
+  }
+  return km;
+}
+
 function applyRider(amount: number, adj: RiderAdjustment): number {
   switch (adj.type) {
     case "percentOff":
-      return Math.round(amount * (1 - adj.value / 100));
+      return roundBy(amount * (1 - adj.value / 100), adj.rounding);
     case "amountOff":
       return Math.max(0, amount - adj.value);
     case "fixed":
@@ -84,11 +108,13 @@ export function calculateFare(route: Route, riderType: RiderType, tripDate: Date
     const usable = product && p.scheme!.riderTypes.includes(riderType);
     const stationIds = p.legs.flatMap((l, i) => (i === 0 ? l.stationIds : l.stationIds.slice(1)));
     const amount = usable
-      ? priceSegment(
-          product.rule,
-          { from: first.fromStationId, to: last.toStationId, stationsTravelled: p.legs.reduce((a, l) => a + l.stationIds.length - 1, 0), stationIds },
-          data.stations,
-        )
+      ? priceSegment(product.rule, {
+          from: first.fromStationId,
+          to: last.toStationId,
+          stationsTravelled: p.legs.reduce((a, l) => a + l.stationIds.length - 1, 0),
+          stationIds,
+          km: trackKm(p.legs, data),
+        })
       : null;
     return {
       fareGroup: p.fareGroup,

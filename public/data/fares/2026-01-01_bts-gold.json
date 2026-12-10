@@ -1,0 +1,22 @@
+{
+  "id": "bts-gold-2026",
+  "name": {
+    "en": "Gold Line fare",
+    "th": "ค่าโดยสารสายสีทอง"
+  },
+  "effectiveFrom": "2026-01-01",
+  "effectiveTo": null,
+  "source": "https://www.nationthailand.com/news/general/40059831",
+  "riderTypes": [
+    "standard"
+  ],
+  "products": [
+    {
+      "fareGroup": "bts-gold",
+      "rule": {
+        "type": "flat",
+        "amount": 17
+      }
+    }
+  ]
+}

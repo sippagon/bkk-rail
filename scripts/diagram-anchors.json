@@ -1,0 +1,128 @@
+{
+  "comment": "Hand-authored schematic (spec §4.5). Grid units; Siam = (0,0), x right, y down. Each line is drawn through its points in order; a point is either a bend [x,y] or a station anchor {\"id\": ..., \"at\": [x,y]}. Every run between two points must be 0°, 45° or 90°. Stations without an anchor are spaced evenly along the path between the anchors around them. Interchanges get the same position on every line. labels: optional side per station (right, left, above, below, belowLeft, belowRight, up = rotated up-right, down = rotated down-right).",
+  "unit": 64,
+  "margin": 4,
+  "lines": {
+    "bts-sukhumvit": [
+      { "id": "N24", "at": [0,-23] },
+      { "id": "N17", "at": [0,-16] },
+      { "id": "N9", "at": [0,-8] },
+      { "id": "N8", "at": [0,-7] },
+      { "id": "N2", "at": [0,-2] },
+      { "id": "CEN-SUK", "at": [0,0] },
+      { "id": "E4", "at": [4,0] },
+      { "id": "E9", "at": [9,0] },
+      [9,7],
+      { "id": "E15", "at": [10,8] },
+      { "id": "E23", "at": [10,15] }
+    ],
+    "bts-silom": [
+      { "id": "W1", "at": [-2,0] },
+      { "id": "CEN-SIL", "at": [0,0] },
+      { "id": "S2", "at": [2,2] },
+      [2,4],
+      { "id": "S6", "at": [0,6] },
+      { "id": "S7", "at": [-2,6] },
+      { "id": "S8", "at": [-3,6] },
+      { "id": "S12", "at": [-7,6] }
+    ],
+    "bts-gold": [
+      { "id": "G1", "at": [-2,6] },
+      { "id": "G3", "at": [-2,4] }
+    ],
+    "mrt-blue": [
+      { "id": "BL38", "at": [-11,6] },
+      { "id": "BL34", "at": [-7,6] },
+      { "id": "BL01", "at": [-5,4] },
+      { "id": "BL32", "at": [-4,3] },
+      { "id": "BL31", "at": [-3,2] },
+      { "id": "BL26", "at": [2,2] },
+      { "id": "BL24", "at": [4,2] },
+      { "id": "BL22", "at": [4,0] },
+      { "id": "BL21", "at": [4,-2] },
+      { "id": "BL15", "at": [4,-8] },
+      { "id": "BL14", "at": [0,-8] },
+      { "id": "BL13", "at": [0,-7] },
+      { "id": "BL11", "at": [-4,-7] },
+      { "id": "BL10", "at": [-6,-5] },
+      { "id": "BL02", "at": [-6,3] }
+    ],
+    "mrt-blue#1": [
+      { "id": "BL02", "at": [-6,3] },
+      { "id": "BL01", "at": [-5,4] }
+    ],
+    "mrt-purple": [
+      { "id": "PP01", "at": [-19,-10] },
+      { "id": "PP11", "at": [-11,-10] },
+      { "id": "PP15", "at": [-7,-6] },
+      { "id": "PP16", "at": [-6,-5] }
+    ],
+    "mrt-yellow": [
+      { "id": "YL01", "at": [4,-8] },
+      [10,-8],
+      { "id": "YL11", "at": [10,-2] },
+      { "id": "YL23", "at": [10,8] }
+    ],
+    "mrt-pink": [
+      { "id": "PK01", "at": [-11,-10] },
+      [-11,-12],
+      { "id": "PK10", "at": [-7,-16] },
+      { "id": "PK14", "at": [-4,-16] },
+      { "id": "PK16", "at": [0,-16] },
+      { "id": "PK30", "at": [13,-16] }
+    ],
+    "mrt-pink#1": [
+      { "id": "PK10", "at": [-7,-16] },
+      { "id": "MT02", "at": [-7,-18] }
+    ],
+    "arl": [
+      { "id": "A8", "at": [0,-2] },
+      { "id": "A6", "at": [4,-2] },
+      { "id": "A4", "at": [10,-2] },
+      { "id": "A2", "at": [12,-2] },
+      { "id": "A1", "at": [13,-1] }
+    ],
+    "srt-dark-red": [
+      { "id": "RN01", "at": [-4,-7] },
+      { "id": "RN06", "at": [-4,-16] },
+      { "id": "RN10", "at": [-4,-20] }
+    ],
+    "srt-light-red": [
+      { "id": "RW01", "at": [-4,-7] },
+      [-6,-7],
+      { "id": "RW02", "at": [-7,-6] },
+      { "id": "RW05", "at": [-9,-6] },
+      { "id": "RW06", "at": [-11,-4] }
+    ]
+  },
+  "labels": {
+    "CEN-SUK": "up",
+    "N2": "left",
+    "N8": "right",
+    "N9": "left",
+    "N17": "up",
+    "E4": "down",
+    "BL21": "belowLeft",
+    "BL15": "up",
+    "BL11": "left",
+    "BL10": "right",
+    "BL01": "left",
+    "S2": "down",
+    "S7": "down",
+    "S12": "down",
+    "E15": "right",
+    "PP11": "left",
+    "PP15": "below",
+    "A1": "right",
+    "A4": "belowLeft",
+    "RN06": "up",
+    "RW06": "left",
+    "RN10": "right",
+    "N24": "right",
+    "E23": "right",
+    "MT02": "right",
+    "PK30": "right",
+    "BL38": "below",
+    "PP01": "below"
+  }
+}

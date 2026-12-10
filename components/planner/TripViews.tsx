@@ -50,7 +50,7 @@ export function TripTimeline({ index, lang, route, payments, methods }: Common) 
           return (
             <li key={i} className="flex flex-col">
               <div className="grid grid-cols-[14px_1fr] gap-x-3">
-                <span aria-hidden="true" className="mt-1 size-3 rounded-full border-[3px] bg-app" style={{ borderColor: i === 0 ? line.color : "#FAFAFA" }} />
+                <span aria-hidden="true" className="mt-1 size-3 rounded-full border-[3px] bg-app" style={{ borderColor: i === 0 ? line.color : "var(--color-fg)" }} />
                 <StationName index={index} id={leg.fromStationId} lang={lang} />
                 <span aria-hidden="true" className="mx-auto w-1 rounded" style={{ background: line.color }} />
                 <div className="flex flex-col gap-1.5 py-3 text-fg-2">
@@ -63,13 +63,13 @@ export function TripTimeline({ index, lang, route, payments, methods }: Common) 
                 <span
                   aria-hidden="true"
                   className="mt-1 size-3 rounded-full border-[3px] bg-app"
-                  style={{ borderColor: next ? "#FAFAFA" : line.color }}
+                  style={{ borderColor: next ? "var(--color-fg)" : line.color }}
                 />
                 <StationName index={index} id={leg.toStationId} lang={lang} />
               </div>
               {transfer && next && (
                 <div className="grid grid-cols-[14px_1fr] gap-x-3">
-                  <span aria-hidden="true" className="mx-auto h-8 border-l-[3px] border-dotted border-[#8F8F8F]" />
+                  <span aria-hidden="true" className="mx-auto h-8 border-l-[3px] border-dotted border-muted" />
                   <span className="flex items-center text-[13px] text-muted">
                     {t("walkTo", { line: tr(index.line.get(next.lineId)!.shortName, lang), minutes: transfer.walkMinutes })}
                   </span>

@@ -36,12 +36,12 @@ describe("planTrip", () => {
 
   it("returns 'none' when the network is disconnected", () => {
     const n = clone(network);
-    n.transfers = n.transfers.filter((t) => !(t.from === "N2" && t.to === "A8") && !(t.from === "A6"));
+    n.transfers = n.transfers.filter((t) => ![t.from, t.to].some((id) => id.startsWith("A")));
     expect(planTrip(indexNetwork(n), buildGraph(n), "mo-chit", "A1").kind).toBe("none");
   });
 
-  it("picks the right platform inside a complex origin (Mo Chit complex → Lat Phrao uses MRT BL13)", () => {
-    const r = planTrip(index, buildGraph(network), "mo-chit", "BL15");
+  it("picks the right platform inside a complex origin (Mo Chit complex → Ratchadaphisek uses MRT BL13)", () => {
+    const r = planTrip(index, buildGraph(network), "mo-chit", "BL16");
     expect(r.kind === "ok" && r.route.legs.map((l) => l.fromStationId)).toEqual(["BL13"]);
     expect(r.kind === "ok" && r.route.changes).toBe(0);
   });
@@ -54,13 +54,28 @@ describe("planTrip", () => {
     expect(r.route.transfers[0]).toMatchObject({ fromStationId: "CEN-SUK", toStationId: "CEN-SIL", sameFareSystem: true });
   });
 
+  it("rides round the Blue Line loop through Tha Phra (Charan 13 → Bang Phai, no change)", () => {
+    const r = planTrip(index, buildGraph(network), "BL02", "BL33");
+    expect(r.kind === "ok" && r.route.legs.map((l) => l.stationIds)).toEqual([["BL02", "BL01", "BL33"]]);
+  });
+
+  it("reaches the Pink Line branch (Min Buri → Impact Muang Thong Thani)", () => {
+    const r = planTrip(index, buildGraph(network), "PK30", "MT01");
+    expect(r.kind === "ok" && r.route.legs.at(-1)!.stationIds.slice(-2)).toEqual(["PK10", "MT01"]);
+  });
+
+  it("Don Mueang from Siam uses the Red Line", () => {
+    const r = planTrip(index, buildGraph(network), "siam", "RN08");
+    expect(r.kind === "ok" && r.route.legs.at(-1)!.lineId).toBe("srt-dark-red");
+  });
+
   it("uses the fare to break an exact tie", () => {
     // Two parallel lines A–B with the same time: the cheaper one wins.
     const n: Network = {
       operators: [{ id: "o", name: { en: "o", th: "o" } }],
       lines: ["x", "y"].map((id) => ({
         id, operatorId: "o", name: { en: id, th: id }, shortName: { en: id, th: id }, color: "#000000", textColor: "#FFFFFF",
-        stations: [`${id}1`, `${id}2`], avgMinutesBetweenStations: 3, segmentMinutes: {}, fareGroup: id,
+        stations: [`${id}1`, `${id}2`], extraPaths: [], avgMinutesBetweenStations: 3, segmentMinutes: {}, segmentKm: {}, fareGroup: id,
       })),
       stations: ["x1", "x2", "y1", "y2"].map((id) => ({
         id, lineId: id[0]!, code: id, name: { en: id, th: id }, lat: 0, lng: 0, aliases: [], complexId: id.endsWith("1") ? "a" : "b",

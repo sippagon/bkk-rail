@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DiagramSvg } from "@/components/map/DiagramSvg";
 import { Breadcrumbs, card, h2, link, Shell } from "@/components/seo/Shell";
 import { getContext } from "@/lib/data/readLocal";
-import { lineSlug } from "@/lib/data/places";
+import { lineSlug, lineStationIds } from "@/lib/data/places";
 import { tr, type Lang } from "@/lib/format";
 import { pageMeta } from "@/lib/seo";
 
@@ -36,7 +36,7 @@ export default async function MapPage({ params }: Props) {
             <Link className={link} href={`/${lang}/line/${lineSlug(l)}/`}>{tr(l.name, lang)}</Link>
           </h2>
           <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-fg-2">
-            {l.stations.map((id) => {
+            {lineStationIds(l).map((id) => {
               const s = index.station.get(id)!;
               return (
                 <li key={id}>

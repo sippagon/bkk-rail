@@ -49,7 +49,7 @@ export function StationSearch({ index, lang, label, placeholder, value, onChange
           aria-activedescendant={open && results[active] ? `${id}-${active}` : undefined}
           autoComplete="off"
           spellCheck={false}
-          className="min-w-0 flex-1 bg-transparent text-[15px] text-fg outline-none placeholder:text-[#8F8F8F]"
+          className="min-w-0 flex-1 bg-transparent text-[15px] text-fg outline-none placeholder:text-muted"
           placeholder={placeholder}
           value={query ?? (selected ? display(selected) : "")}
           onFocus={(e) => e.currentTarget.select()}

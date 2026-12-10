@@ -1,0 +1,117 @@
+{
+  "id": "bts-green-2025-11",
+  "name": {
+    "en": "BTS Green Line fares",
+    "th": "ค่าโดยสารรถไฟฟ้าสายสีเขียว"
+  },
+  "effectiveFrom": "2025-11-01",
+  "effectiveTo": null,
+  "source": "Core 17–47 and core+extension max 65: https://www.nationthailand.com/news/general/40057166 · core per-station steps from a 2023 guide (https://backpackbob.com/bangkok-bts-skytrain), not official · extension steps estimated (17 to 45 by distance, per Nation)",
+  "placeholder": true,
+  "riderTypes": [
+    "standard",
+    "student",
+    "senior"
+  ],
+  "products": [
+    {
+      "fareGroup": "bts-main",
+      "rule": {
+        "type": "coreExtension",
+        "coreStations": [
+          "N8",
+          "N7",
+          "N5",
+          "N4",
+          "N3",
+          "N2",
+          "N1",
+          "CEN-SUK",
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5",
+          "E6",
+          "E7",
+          "E8",
+          "E9",
+          "W1",
+          "CEN-SIL",
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8"
+        ],
+        "core": [
+          17,
+          17,
+          25,
+          28,
+          32,
+          35,
+          40,
+          45,
+          47
+        ],
+        "extension": [
+          17,
+          17,
+          20,
+          23,
+          26,
+          29,
+          32,
+          35,
+          38,
+          41,
+          44,
+          45
+        ],
+        "max": 65
+      }
+    }
+  ],
+  "riderAdjustments": {
+    "student": [
+      {
+        "fareGroups": [
+          "bts-main"
+        ],
+        "type": "percentOff",
+        "value": 30,
+        "rounding": "round",
+        "requires": {
+          "en": "Rabbit student card (under 23)",
+          "th": "บัตรแรบบิทนักเรียน (อายุไม่เกิน 23 ปี)"
+        }
+      }
+    ],
+    "senior": [
+      {
+        "fareGroups": [
+          "bts-main"
+        ],
+        "type": "percentOff",
+        "value": 50,
+        "rounding": "round",
+        "requires": {
+          "en": "Rabbit senior card (60+)",
+          "th": "บัตรแรบบิทผู้สูงอายุ (60 ปีขึ้นไป)"
+        }
+      }
+    ]
+  },
+  "tripRules": [
+    {
+      "type": "noEntryFeeOnTransfer",
+      "fareGroups": [
+        "bts-main"
+      ]
+    }
+  ]
+}

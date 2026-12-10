@@ -22,5 +22,13 @@ export function describeRule(rule: FareRule, lang: Lang): string {
       return th ? `${range(rule.bands.map((b) => b.fare))} ตามระยะทาง` : `${range(rule.bands.map((b) => b.fare))} by distance`;
     case "zoneTable":
       return th ? `${range(rule.table)} ตามจำนวนโซน` : `${range(rule.table)} by zones`;
+    case "perKm":
+      return th
+        ? `${baht(rule.base)} + ${rule.perKm} บาท/กม. (${baht(rule.min)}–${baht(rule.max)})`
+        : `${baht(rule.base)} + ${rule.perKm} baht per km (${baht(rule.min)}–${baht(rule.max)})`;
+    case "coreExtension":
+      return th
+        ? `ส่วนหลัก ${range(rule.core)}, ส่วนต่อขยาย ${range(rule.extension)}, รวมสูงสุด ${baht(rule.max)}`
+        : `Core ${range(rule.core)}, extensions ${range(rule.extension)}, trips using both up to ${baht(rule.max)}`;
   }
 }

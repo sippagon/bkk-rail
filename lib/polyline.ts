@@ -48,3 +48,34 @@ export function slice(line: Pt[], a: number, b: number): Pt[] {
 export function between(line: Pt[], from: Pt, to: Pt): Pt[] {
   return slice(line, projectAlong(line, from), projectAlong(line, to));
 }
+
+/** One polyline or several → always several. */
+export const asParts = (x: Pt[] | Pt[][]): Pt[][] => (Array.isArray(x[0]?.[0]) ? (x as Pt[][]) : [x as Pt[]]);
+
+const len = (p: Pt[]) => p.slice(1).reduce((a, q, i) => a + Math.hypot(q[0] - p[i]![0], q[1] - p[i]![1]), 0);
+
+/**
+ * Path along the track through consecutive stops. Each stop-to-stop piece is cut from the part of the
+ * line that runs closest to both stops; if that piece is far longer than the straight hop (loops,
+ * lines that pass the same place twice), the straight hop is used instead.
+ */
+export function pathThrough(parts: Pt[][], stops: Pt[]): Pt[] {
+  const out: Pt[] = [];
+  for (let i = 0; i < stops.length - 1; i++) {
+    const a = stops[i]!;
+    const b = stops[i + 1]!;
+    const direct = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    let best: Pt[] = [a, b];
+    let bestLen = Infinity;
+    for (const part of parts) {
+      const piece = between(part, a, b);
+      const l = len(piece);
+      if (piece.length >= 2 && l < bestLen && l <= direct * 3 + 1e-9) {
+        best = piece;
+        bestLen = l;
+      }
+    }
+    out.push(...(out.length ? best.slice(1) : best));
+  }
+  return out;
+}

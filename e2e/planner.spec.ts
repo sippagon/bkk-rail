@@ -50,12 +50,12 @@ test("plan Mo Chit → Suvarnabhumi, change rider, survive reload", async ({ pag
   expect(await page.evaluate(() => (window as unknown as { __geo?: boolean }).__geo)).toBeFalsy();
 });
 
-test("a fare date in the next period uses that period's rules", async ({ page }) => {
-  await page.goto("/en/?from=siam-cen&to=asok-e4-bl22&rider=standard");
-  const total = page.getByTestId("fare-total").locator("visible=true");
-  const now = await total.textContent();
-  await page.goto("/en/?from=siam-cen&to=asok-e4-bl22&rider=standard&date=2027-01-05");
-  await expect(total).not.toHaveText(now!);
+test("the fare date picks the fare file in force on that date", async ({ page }) => {
+  // MRT Blue's current table starts 3 Jul 2026; before that date there is no Blue fare in the data.
+  await page.goto("/en/?from=lat-phrao-bl15-yl01&to=bl28&rider=standard");
+  await expect(page.getByTestId("fare-total").locator("visible=true")).toHaveText(/^฿\d+$/);
+  await page.goto("/en/?from=lat-phrao-bl15-yl01&to=bl28&rider=standard&date=2026-06-01");
+  await expect(page.getByText("Fare not available").locator("visible=true").first()).toBeVisible();
 });
 
 test("Thai language and diagram view", async ({ page }) => {

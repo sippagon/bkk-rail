@@ -16,7 +16,11 @@
     "toPlaceholder": "Where are you going?",
     "swap": "Swap from and to",
     "rider": "Rider",
-    "riders": { "standard": "Standard", "student": "Student", "senior": "Senior" },
+    "riders": {
+      "standard": "Standard",
+      "student": "Student",
+      "senior": "Senior"
+    },
     "recent": "Recent",
     "noResults": "No station matches “{query}”",
     "back": "Back to search"
@@ -39,7 +43,7 @@
     "totalFare": "Total fare",
     "notAvailable": "Fare not available",
     "excludes": "Total excludes: {segments}",
-    "placeholder": "Sample fares for testing, not the official numbers yet.",
+    "placeholder": "Some fares on this trip are estimates, not yet from an official source.",
     "needs": "Needs: {items}"
   },
   "pay": {
@@ -118,5 +122,9 @@
     "notFoundText": "That page doesn't exist. Find a station instead:",
     "allStations": "All stations",
     "searchAction": "Search for a station"
+  },
+  "theme": {
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme"
   }
 }

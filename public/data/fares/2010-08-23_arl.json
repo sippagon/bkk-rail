@@ -1,0 +1,51 @@
+{
+  "id": "arl",
+  "name": {
+    "en": "Airport Rail Link fares",
+    "th": "ค่าโดยสารแอร์พอร์ต เรล ลิงก์"
+  },
+  "effectiveFrom": "2010-08-23",
+  "effectiveTo": null,
+  "source": "15 baht for 1 station, +5 per extra station, max 45 (confirmed by the product owner 10 Dec 2026: Ramkhamhaeng–Makkasan 15, Ramkhamhaeng–Phaya Thai 25, Phaya Thai–Suvarnabhumi 45; matches Suvarnabhumi–Makkasan 35 on https://mapa-metro.com/en/thailand/bangkok/airport-rail-link-bangkok-map.htm)",
+  "riderTypes": [
+    "standard"
+  ],
+  "products": [
+    {
+      "fareGroup": "arl",
+      "rule": {
+        "type": "odMatrix",
+        "matrix": {
+          "A8-A7": 15,
+          "A8-A6": 20,
+          "A8-A5": 25,
+          "A8-A4": 30,
+          "A8-A3": 35,
+          "A8-A2": 40,
+          "A8-A1": 45,
+          "A7-A6": 15,
+          "A7-A5": 20,
+          "A7-A4": 25,
+          "A7-A3": 30,
+          "A7-A2": 35,
+          "A7-A1": 40,
+          "A6-A5": 15,
+          "A6-A4": 20,
+          "A6-A3": 25,
+          "A6-A2": 30,
+          "A6-A1": 35,
+          "A5-A4": 15,
+          "A5-A3": 20,
+          "A5-A2": 25,
+          "A5-A1": 30,
+          "A4-A3": 15,
+          "A4-A2": 20,
+          "A4-A1": 25,
+          "A3-A2": 15,
+          "A3-A1": 20,
+          "A2-A1": 15
+        }
+      }
+    }
+  ]
+}

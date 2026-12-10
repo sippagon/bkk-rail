@@ -7,8 +7,9 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import type { NetworkIndex } from "@/lib/data/places";
 import type { Geometry } from "@/lib/data/schema";
 import { tr, type Lang } from "@/lib/format";
-import { between, type Pt } from "@/lib/polyline";
+import { pathThrough, type Pt } from "@/lib/polyline";
 import type { Route } from "@/lib/routing/dijkstra";
+import { currentTheme, type Theme } from "@/lib/theme";
 import type { MapHandle } from "./DiagramView";
 
 type Props = {
@@ -24,14 +25,20 @@ type Props = {
   ref?: Ref<MapHandle>;
 };
 
-type FC = FeatureCollection;
+// Free OSM-based vector basemaps, no API key (https://openfreemap.org). Attribution comes with the style.
+const BASEMAP: Record<Theme, string> = {
+  dark: "https://tiles.openfreemap.org/styles/dark",
+  light: "https://tiles.openfreemap.org/styles/positron",
+};
+const EMPTY: FeatureCollection = { type: "FeatureCollection", features: [] };
+const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
-/** Real-geography view: MapLibre with no tile provider, line shapes from geometry.geojson. */
+/** Real-geography view: MapLibre over an OpenFreeMap basemap, line shapes from geometry.geojson. */
 export default function MapView(props: Props) {
   const { geometry, index, lang, route, label, ref } = props;
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<MlMap | null>(null);
-  const labels = useRef<{ marker: maplibregl.Marker; priority: number; placeId: string }[]>([]);
+  const labels = useRef<{ marker: maplibregl.Marker; priority: number }[]>([]);
   const ends = useRef<maplibregl.Marker[]>([]);
   const ready = useRef(false);
   const cb = useRef(props);
@@ -40,32 +47,23 @@ export default function MapView(props: Props) {
   });
 
   const lineParts = (lineId: string): Pt[][] =>
-    geometry.features
+    cb.current.geometry.features
       .filter((f) => f.properties.lineId === lineId)
       .flatMap((f) => (f.geometry.type === "LineString" ? [f.geometry.coordinates as Pt[]] : (f.geometry.coordinates as Pt[][])));
 
-  const allBounds = (): LngLatBoundsLike => {
-    const ss = index.network.stations;
-    return [
-      [Math.min(...ss.map((s) => s.lng)), Math.min(...ss.map((s) => s.lat))],
-      [Math.max(...ss.map((s) => s.lng)), Math.max(...ss.map((s) => s.lat))],
-    ];
-  };
-  const routeBounds = (): LngLatBoundsLike | null => {
-    const ss = route?.legs.flatMap((l) => l.stationIds.map((id) => index.station.get(id)!)) ?? [];
-    if (!ss.length) return null;
-    return [
-      [Math.min(...ss.map((s) => s.lng)), Math.min(...ss.map((s) => s.lat))],
-      [Math.max(...ss.map((s) => s.lng)), Math.max(...ss.map((s) => s.lat))],
-    ];
-  };
+  const bounds = (ss: { lng: number; lat: number }[]): LngLatBoundsLike => [
+    [Math.min(...ss.map((s) => s.lng)), Math.min(...ss.map((s) => s.lat))],
+    [Math.max(...ss.map((s) => s.lng)), Math.max(...ss.map((s) => s.lat))],
+  ];
   const fit = (animate = true) => {
     const m = map.current;
     if (!m) return;
+    const { index: idx, route: rt } = cb.current;
+    const routeStations = rt?.legs.flatMap((l) => l.stationIds.map((id) => idx.station.get(id)!)) ?? [];
     const { clientWidth: w, clientHeight: h } = m.getContainer();
     const px = Math.min(140, w * 0.18); // room for the "CODE Name" labels at the ends
     const py = Math.min(80, h * 0.15);
-    m.fitBounds(routeBounds() ?? allBounds(), { padding: { top: py, bottom: py, left: px, right: px }, maxZoom: 15, animate });
+    m.fitBounds(bounds(routeStations.length ? routeStations : idx.network.stations), { padding: { top: py, bottom: py, left: px, right: px }, maxZoom: 15, animate });
   };
 
   useImperativeHandle(ref, () => ({
@@ -74,16 +72,16 @@ export default function MapView(props: Props) {
     fit: () => fit(),
   }));
 
-  // Create the map once.
+  // Create the map once; re-add our layers whenever the basemap style (re)loads.
   useEffect(() => {
     if (!el.current) return;
     maplibregl.setWorkerUrl("/vendor/maplibre-gl-worker.mjs"); // see scripts/copy-vendor.mjs
     const m = new maplibregl.Map({
       container: el.current,
-      style: { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#0F0F0F" } }] },
-      bounds: allBounds(),
+      style: BASEMAP[currentTheme()],
+      bounds: bounds(index.network.stations),
       fitBoundsOptions: { padding: 40 },
-      attributionControl: { customAttribution: "© OpenStreetMap contributors" },
+      attributionControl: { compact: true },
       dragRotate: false,
       pitchWithRotate: false,
     });
@@ -91,44 +89,72 @@ export default function MapView(props: Props) {
     map.current = m;
     m.getCanvas().setAttribute("aria-label", label);
 
-    m.on("load", () => {
-      ready.current = true; // isStyleLoaded() stays false while GeoJSON sources load
-      const empty: FC = { type: "FeatureCollection", features: [] };
-      m.addSource("network", { type: "geojson", data: empty });
-      m.addSource("route", { type: "geojson", data: empty });
-      m.addSource("stations", { type: "geojson", data: empty });
-      m.addLayer({ id: "network", type: "line", source: "network", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["get", "color"], "line-width": 4, "line-opacity": ["get", "opacity"] } });
-      m.addLayer({ id: "route", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["get", "color"], "line-width": 8 } });
-      m.addLayer({
-        id: "stations",
-        type: "circle",
-        source: "stations",
-        paint: {
-          "circle-radius": ["case", ["get", "interchange"], 6.5, 4],
-          "circle-color": ["case", ["get", "interchange"], "#0A0A0A", "#FAFAFA"],
-          "circle-stroke-color": ["case", ["get", "interchange"], "#FAFAFA", "#0A0A0A"],
-          "circle-stroke-width": ["case", ["get", "interchange"], 3, 1.5],
-        },
-      });
-      m.on("mouseenter", "stations", () => (m.getCanvas().style.cursor = "pointer"));
-      m.on("mouseleave", "stations", () => (m.getCanvas().style.cursor = ""));
-      m.on("click", "stations", (e: MapLayerMouseEvent) => {
-        const f = e.features?.[0];
-        if (!f) return;
-        const placeId = String(f.properties.placeId);
-        openPopup(m, placeId, (f.geometry as Point).coordinates as [number, number]);
-      });
-      m.on("moveend", placeLabels);
-      draw();
-      fit(false);
+    // On a narrow map the attribution starts collapsed behind its ⓘ button (still one tap away).
+    m.once("load", () => {
+      if (m.getContainer().clientWidth < 640) m.getContainer().querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
     });
+
+    let first = true;
+    m.on("style.load", () => {
+      addOverlay(m);
+      ready.current = true; // isStyleLoaded() stays false while GeoJSON sources load
+      draw();
+      if (first) fit(false);
+      first = false;
+    });
+    m.on("mouseenter", "stations", () => (m.getCanvas().style.cursor = "pointer"));
+    m.on("mouseleave", "stations", () => (m.getCanvas().style.cursor = ""));
+    m.on("click", "stations", (e: MapLayerMouseEvent) => {
+      const f = e.features?.[0];
+      if (f) openPopup(m, String(f.properties.placeId), (f.geometry as Point).coordinates as [number, number]);
+    });
+    m.on("moveend", placeLabels);
+
+    // Theme switch → swap the basemap (our layers come back on "style.load").
+    const observer = new MutationObserver(() => {
+      ready.current = false;
+      m.setStyle(BASEMAP[currentTheme()], { diff: false });
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
     return () => {
+      observer.disconnect();
       m.remove();
       map.current = null;
       ready.current = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  function addOverlay(m: MlMap) {
+    // Quieter basemap: hide its POI, road and transit labels (ours are the ones that matter); keep place names.
+    for (const layer of m.getStyle().layers ?? []) {
+      if (layer.type === "symbol" && !/place|water_name/.test(layer.id)) m.setLayoutProperty(layer.id, "visibility", "none");
+    }
+    const bg = css("--color-app");
+    const fg = css("--color-fg");
+    m.addSource("network", { type: "geojson", data: EMPTY });
+    m.addSource("route", { type: "geojson", data: EMPTY });
+    m.addSource("stations", { type: "geojson", data: EMPTY });
+    const width = (a: number, b: number) => ["interpolate", ["linear"], ["zoom"], 10, a, 15, b] as unknown as number;
+    m.addLayer({ id: "network", type: "line", source: "network", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["get", "color"], "line-width": width(2.5, 6), "line-opacity": ["get", "opacity"] } });
+    m.addLayer({ id: "route-casing", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": bg, "line-width": width(10, 18) } });
+    m.addLayer({ id: "route", type: "line", source: "route", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": ["get", "color"], "line-width": width(6, 11) } });
+    m.addLayer({
+      id: "stations",
+      type: "circle",
+      source: "stations",
+      paint: {
+        // route stations: white dot with a ring in the line colour; others: small, faded when a route is shown
+        "circle-radius": ["case", ["get", "onRoute"], ["case", ["get", "interchange"], 8, 6], ["case", ["get", "interchange"], 5.5, 3.5]],
+        "circle-color": ["case", ["get", "onRoute"], fg, ["case", ["get", "interchange"], bg, fg]],
+        "circle-stroke-color": ["case", ["get", "onRoute"], ["get", "ring"], ["case", ["get", "interchange"], fg, bg]],
+        "circle-stroke-width": ["case", ["get", "onRoute"], 3, ["case", ["get", "interchange"], 2.5, 1.5]],
+        "circle-opacity": ["case", ["get", "dim"], 0.45, 1],
+        "circle-stroke-opacity": ["case", ["get", "dim"], 0.45, 1],
+      },
+    });
+  }
 
   function openPopup(m: MlMap, placeId: string, at: [number, number]) {
     const { index: idx, lang: lg } = cb.current;
@@ -167,16 +193,12 @@ export default function MapView(props: Props) {
     const m = map.current;
     if (!m) return;
     const taken: DOMRect[] = [];
-    const sorted = [...labels.current].sort((a, b) => b.priority - a.priority);
-    for (const l of sorted) {
+    for (const l of [...labels.current].sort((a, b) => b.priority - a.priority)) {
       const node = l.marker.getElement();
       node.style.visibility = "hidden";
       const p = m.project(l.marker.getLngLat());
-      const w = node.offsetWidth;
-      const h = node.offsetHeight;
-      const r = new DOMRect(p.x + 8, p.y - h / 2, w, h);
-      const hit = taken.some((t) => r.left < t.right && r.right > t.left && r.top < t.bottom && r.bottom > t.top);
-      if (!hit) {
+      const r = new DOMRect(p.x + 8, p.y - node.offsetHeight / 2, node.offsetWidth, node.offsetHeight);
+      if (!taken.some((t) => r.left < t.right && r.right > t.left && r.top < t.bottom && r.bottom > t.top)) {
         node.style.visibility = "visible";
         taken.push(r);
       }
@@ -188,12 +210,15 @@ export default function MapView(props: Props) {
     if (!m || !ready.current) return;
     const { index: idx, lang: lg, route: rt } = cb.current;
     const hasRoute = !!rt?.legs.length;
+    const ringOf = new Map<string, string>();
+    for (const leg of rt?.legs ?? []) for (const id of leg.stationIds) ringOf.set(id, idx.line.get(leg.lineId)!.color);
+
     (m.getSource("network") as GeoJSONSource).setData({
       type: "FeatureCollection",
       features: idx.network.lines.flatMap((l) =>
         lineParts(l.id).map((coords) => ({
           type: "Feature" as const,
-          properties: { color: l.color, opacity: hasRoute ? 0.4 : 0.9 },
+          properties: { color: l.color, opacity: hasRoute ? 0.25 : 0.95 },
           geometry: { type: "LineString" as const, coordinates: coords },
         })),
       ),
@@ -201,42 +226,50 @@ export default function MapView(props: Props) {
     (m.getSource("route") as GeoJSONSource).setData({
       type: "FeatureCollection",
       features: (rt?.legs ?? []).map((leg) => {
-        const a = idx.station.get(leg.fromStationId)!;
-        const b = idx.station.get(leg.toStationId)!;
-        const parts = lineParts(leg.lineId);
-        // use the part (branch) that passes closest to both ends
-        const coords = parts.length ? between(parts[0]!, [a.lng, a.lat], [b.lng, b.lat]) : [[a.lng, a.lat], [b.lng, b.lat]];
-        return { type: "Feature" as const, properties: { color: idx.line.get(leg.lineId)!.color }, geometry: { type: "LineString" as const, coordinates: coords } };
+        const stops = leg.stationIds.map((id) => idx.station.get(id)!).map((s) => [s.lng, s.lat] as Pt);
+        return {
+          type: "Feature" as const,
+          properties: { color: idx.line.get(leg.lineId)!.color },
+          geometry: { type: "LineString" as const, coordinates: pathThrough(lineParts(leg.lineId), stops) },
+        };
       }),
     });
     (m.getSource("stations") as GeoJSONSource).setData({
       type: "FeatureCollection",
       features: idx.network.stations.map((s) => ({
         type: "Feature" as const,
-        properties: { placeId: idx.placeOfStation.get(s.id)!.id, interchange: !!s.complexId },
+        properties: {
+          placeId: idx.placeOfStation.get(s.id)!.id,
+          interchange: !!s.complexId,
+          onRoute: ringOf.has(s.id),
+          ring: ringOf.get(s.id) ?? "#000000",
+          dim: hasRoute && !ringOf.has(s.id),
+        },
         geometry: { type: "Point" as const, coordinates: [s.lng, s.lat] },
       })),
     });
 
-    // Labels: one per place, "CODE Name" with the code in bold.
+    // Labels: one per place, "CODE Name" with the code in bold; route stations larger and brighter.
     for (const l of labels.current) l.marker.remove();
-    const onRoute = new Set(rt?.legs.flatMap((l) => l.stationIds) ?? []);
     labels.current = idx.places.map((p) => {
       const ss = p.stationIds.map((id) => idx.station.get(id)!);
       const lng = ss.reduce((a, s) => a + s.lng, 0) / ss.length;
       const lat = ss.reduce((a, s) => a + s.lat, 0) / ss.length;
+      const routed = p.stationIds.some((id) => ringOf.has(id));
       const node = document.createElement("div");
-      node.className = "pointer-events-none whitespace-nowrap text-[12px] text-fg-2 [text-shadow:0_0_3px_#0F0F0F,0_0_3px_#0F0F0F]";
+      node.className = `pointer-events-none whitespace-nowrap [text-shadow:0_0_3px_var(--color-app),0_0_3px_var(--color-app),0_0_2px_var(--color-app)] ${
+        routed ? "text-[13px] font-semibold text-fg" : `text-[12px] text-fg-2 ${hasRoute ? "opacity-50" : ""}`
+      }`;
       const code = document.createElement("b");
       code.className = "text-fg";
       code.textContent = p.codes.join(" · ");
       node.append(code, ` ${tr(p.name, lg)}`);
-      const priority = (p.stationIds.some((id) => onRoute.has(id)) ? 2 : 0) + (p.stationIds.length > 1 ? 1 : 0);
-      const marker = new maplibregl.Marker({ element: node, anchor: "left", offset: [9, 0] }).setLngLat([lng, lat]).addTo(m);
-      return { marker, priority, placeId: p.id };
+      const priority = (routed ? 2 : 0) + (p.stationIds.length > 1 ? 1 : 0);
+      const marker = new maplibregl.Marker({ element: node, anchor: "left", offset: [10, 0] }).setLngLat([lng, lat]).addTo(m);
+      return { marker, priority };
     });
 
-    // Origin: white circle; destination: white rounded square.
+    // Origin: circle; destination: rounded square.
     for (const e of ends.current) e.remove();
     ends.current = [];
     if (rt?.legs.length) {
@@ -244,7 +277,7 @@ export default function MapView(props: Props) {
       const b = idx.station.get(rt.legs.at(-1)!.toStationId)!;
       for (const [s, shape] of [[a, "rounded-full"], [b, "rounded-[5px]"]] as const) {
         const node = document.createElement("div");
-        node.className = `pointer-events-none size-[22px] border-4 border-app bg-fg ${shape}`;
+        node.className = `pointer-events-none size-[24px] border-[5px] border-app bg-fg ${shape}`;
         ends.current.push(new maplibregl.Marker({ element: node }).setLngLat([s.lng, s.lat]).addTo(m));
       }
     }

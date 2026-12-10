@@ -46,8 +46,14 @@ export const LineSchema = z.object({
   color: hex,
   textColor: hex,
   stations: z.array(z.string()).min(2),
+  // Extra track on the same line, as station paths: a branch (Pink Line PK10→MT01→MT02)
+  // or the piece that closes a loop (MRT Blue BL02→BL01). A path starts or ends on the main path;
+  // branch-only stations (MT01, MT02) are listed only here.
+  extraPaths: z.array(z.array(z.string()).min(2)).default([]),
   avgMinutesBetweenStations: z.number().positive(),
   segmentMinutes: z.record(z.string(), z.number().positive()).default({}),
+  // Track distance between neighbouring stations ("A-B": km), used by distance-based fares.
+  segmentKm: z.record(z.string(), z.number().positive()).default({}),
   fareGroup: z.string().min(1),
 });
 export type Line = z.infer<typeof LineSchema>;
@@ -87,11 +93,13 @@ export const GeometrySchema = z.object({
 });
 export type Geometry = z.infer<typeof GeometrySchema>;
 
-export const LabelSide = z.enum(["left", "right", "above", "below"]);
+// up / down = label rotated 45° up-right / down-right (for stations on horizontal runs)
+export const LabelSide = z.enum(["left", "right", "above", "below", "up", "down", "belowLeft", "belowRight"]);
 export const DiagramSchema = z.object({
   viewBox: z.tuple([z.number(), z.number(), z.number(), z.number()]),
   stations: z.record(z.string(), Position),
-  lines: z.record(z.string(), z.array(Position).min(2)),
+  // one polyline, or several (main line + branch / loop piece)
+  lines: z.record(z.string(), z.union([z.array(Position).min(2), z.array(z.array(Position).min(2)).min(1)])),
   labels: z.record(z.string(), LabelSide).default({}),
 });
 export type Diagram = z.infer<typeof DiagramSchema>;
@@ -118,6 +126,10 @@ export const PaymentsSchema = z.object({
 });
 export type Payments = z.infer<typeof PaymentsSchema>;
 
+// "round" = nearest, .5 up; "halfDown" = nearest, .5 down (SRT student/senior prices)
+const Rounding = z.enum(["round", "halfDown", "floor", "ceil"]).default("round");
+export type RoundingMode = z.infer<typeof Rounding>;
+
 export const FareRuleSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("flat"), amount: z.number().min(0) }),
   z.object({
@@ -140,6 +152,25 @@ export const FareRuleSchema = z.discriminatedUnion("type", [
     // index 0 = trip within 1 zone, index 1 = 2 zones, ... clamped to the last entry
     table: z.array(z.number().min(0)).min(1),
   }),
+  // base + perKm × track km (optionally rounded up to whole km), rounded, kept between min and max (SRT Red Lines).
+  z.object({
+    type: z.literal("perKm"),
+    base: z.number().min(0),
+    perKm: z.number().min(0),
+    min: z.number().min(0),
+    max: z.number().min(0),
+    roundKmUp: z.boolean().default(false),
+    rounding: Rounding,
+  }),
+  // Core section priced by `core` table, extension sections by `extension` table, both by
+  // stations travelled in that section; trips using both are summed and capped at `max` (BTS Green Line).
+  z.object({
+    type: z.literal("coreExtension"),
+    coreStations: z.array(z.string()).min(2),
+    core: z.array(z.number().min(0)).min(1),
+    extension: z.array(z.number().min(0)).min(1),
+    max: z.number().min(0),
+  }),
 ]);
 export type FareRule = z.infer<typeof FareRuleSchema>;
 
@@ -151,6 +182,7 @@ const RiderAdjustmentSchema = z.object({
   fareGroups: z.array(z.string()).min(1), // "*" = all
   type: z.enum(["percentOff", "amountOff", "fixed", "free"]),
   value: z.number().min(0).default(0),
+  rounding: Rounding,
   requires: I18nSchema.optional(),
 });
 export type RiderAdjustment = z.infer<typeof RiderAdjustmentSchema>;

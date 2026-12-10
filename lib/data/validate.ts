@@ -1,4 +1,5 @@
 import { distanceToPolylineMeters, type LngLat } from "../geo";
+import { lineSegments } from "../routing/graph";
 import { buildPlaces } from "./places";
 import type { FareScheme, RailData, SeoRoutes } from "./schema";
 
@@ -29,17 +30,28 @@ export function validateRailData(data: RailData, today: string, seoRoutes?: SeoR
       if (!s) errors.push(`line ${l.id}: unknown station "${id}"`);
       else if (s.lineId !== l.id) errors.push(`line ${l.id}: station ${id} has lineId "${s.lineId}"`);
     }
-    for (const key of Object.keys(l.segmentMinutes)) {
-      const [a, b] = key.split("-");
-      const i = l.stations.indexOf(a ?? "");
-      const j = l.stations.indexOf(b ?? "");
-      if (i < 0 || j < 0 || Math.abs(i - j) !== 1) errors.push(`line ${l.id}: segmentMinutes "${key}" is not two neighbouring stations`);
+    for (const path of l.extraPaths) {
+      for (const id of path) {
+        const s = station.get(id);
+        if (!s) errors.push(`line ${l.id}: unknown station "${id}" in extraPaths`);
+        else if (s.lineId !== l.id) errors.push(`line ${l.id}: extraPaths station ${id} has lineId "${s.lineId}"`);
+      }
+      if (!l.stations.includes(path[0]!) && !l.stations.includes(path.at(-1)!))
+        errors.push(`line ${l.id}: extraPaths ${path.join("→")} does not touch the main path`);
+    }
+    const pairs = new Set(lineSegments(l).flatMap(([a, b]) => [`${a}-${b}`, `${b}-${a}`]));
+    for (const [field, map] of [["segmentMinutes", l.segmentMinutes], ["segmentKm", l.segmentKm]] as const) {
+      for (const key of Object.keys(map)) {
+        if (!pairs.has(key)) errors.push(`line ${l.id}: ${field} "${key}" is not two neighbouring stations`);
+      }
     }
   }
   for (const s of network.stations) {
     if (!lineIds.has(s.lineId)) errors.push(`station ${s.id}: unknown line "${s.lineId}"`);
-    else if (!network.lines.find((l) => l.id === s.lineId)!.stations.includes(s.id))
-      errors.push(`station ${s.id}: not listed in line ${s.lineId}`);
+    else {
+      const l = network.lines.find((x) => x.id === s.lineId)!;
+      if (!l.stations.includes(s.id) && !l.extraPaths.some((p) => p.includes(s.id))) errors.push(`station ${s.id}: not listed in line ${s.lineId}`);
+    }
   }
   for (const t of network.transfers) {
     for (const id of [t.from, t.to]) if (!stationIds.has(id)) errors.push(`transfer ${t.from}-${t.to}: unknown station "${id}"`);
@@ -75,7 +87,7 @@ export function validateRailData(data: RailData, today: string, seoRoutes?: SeoR
       errors.push(`geometry: line ${l.id} has no shape`);
       continue;
     }
-    for (const id of l.stations) {
+    for (const id of new Set([...l.stations, ...l.extraPaths.flat()])) {
       const s = station.get(id);
       if (!s) continue;
       const d = Math.min(...parts.map((p) => distanceToPolylineMeters([s.lng, s.lat], p)));
@@ -101,7 +113,7 @@ export function validateRailData(data: RailData, today: string, seoRoutes?: SeoR
     if (ids.has(f.id)) errors.push(`fares: scheme id "${f.id}" is not unique`);
     ids.add(f.id);
     if (f.effectiveTo && f.effectiveTo <= f.effectiveFrom) errors.push(`fares ${f.id}: effectiveTo is not after effectiveFrom`);
-    if (f.placeholder) warnings.push(`fares ${f.id}: placeholder numbers, not real fares`);
+    if (f.placeholder) warnings.push(`fares ${f.id}: some numbers are estimates, not from an official source`);
     for (const p of f.products) if (!groups.has(p.fareGroup)) warnings.push(`fares ${f.id}: fareGroup "${p.fareGroup}" is not used by any line`);
   }
   for (const g of groups) {
