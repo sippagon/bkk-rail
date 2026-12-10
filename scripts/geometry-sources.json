@@ -1,0 +1,10 @@
+{
+  "comment": "OSM route relations per line, matched by name (regex, case-insensitive). The first matching relation is used, then clipped to the line's first and last station.",
+  "bbox": [13.55, 100.3, 14.1, 100.95],
+  "lines": {
+    "bts-sukhumvit": { "name": "Sukhumvit", "route": "light_rail|subway|train" },
+    "bts-silom": { "name": "Silom", "route": "light_rail|subway|train" },
+    "mrt-blue": { "name": "Blue|สีน้ำเงิน", "route": "subway|light_rail|train" },
+    "arl": { "name": "Airport Rail Link|Airport Link|แอร์พอร์ต", "route": "train|light_rail|subway" }
+  }
+}

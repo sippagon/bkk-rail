@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Design tokens from spec §3.1. Line colors come from data, not here. */
+@theme {
+  --color-app: #0a0a0a;
+  --color-map: #0f0f0f;
+  --color-panel: #141414;
+  --color-card: #1a1a1a;
+  --color-input: #1c1c1c;
+  --color-note: #242424;
+  --color-border: #2e2e2e;
+  --color-chip: #3a3a3a;
+  --color-fg: #fafafa;
+  --color-fg-2: #d4d4d4;
+  --color-muted: #a1a1a1;
+
+  --font-sans: var(--font-plex-thai), system-ui, sans-serif;
+
+  --radius-input: 12px;
+  --radius-card: 16px;
+}
+
+html {
+  background: var(--color-app);
+  color: var(--color-fg);
+}
+
+/* MapLibre popup + attribution in the dark theme */
+.bkk-popup .maplibregl-popup-content {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 12px 36px 12px 14px;
+  font-family: var(--font-sans);
+}
+.bkk-popup .maplibregl-popup-tip {
+  border-top-color: var(--color-card);
+  border-bottom-color: var(--color-card);
+}
+.bkk-popup .maplibregl-popup-close-button {
+  color: var(--color-fg);
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+}
+.maplibregl-ctrl-attrib {
+  background: rgb(20 20 20 / 0.8) !important;
+  color: var(--color-muted);
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--color-fg-2);
+}
+.maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}

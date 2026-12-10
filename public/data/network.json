@@ -1,0 +1,903 @@
+{
+  "operators": [
+    {
+      "id": "bts",
+      "name": {
+        "en": "BTS Skytrain",
+        "th": "รถไฟฟ้าบีทีเอส"
+      }
+    },
+    {
+      "id": "mrt",
+      "name": {
+        "en": "MRT",
+        "th": "รถไฟฟ้ามหานคร"
+      }
+    },
+    {
+      "id": "arl",
+      "name": {
+        "en": "Airport Rail Link",
+        "th": "แอร์พอร์ต เรล ลิงก์"
+      }
+    },
+    {
+      "id": "srt",
+      "name": {
+        "en": "SRT Red Lines",
+        "th": "รถไฟชานเมืองสายสีแดง"
+      }
+    }
+  ],
+  "lines": [
+    {
+      "id": "bts-sukhumvit",
+      "operatorId": "bts",
+      "name": {
+        "en": "BTS Sukhumvit Line",
+        "th": "รถไฟฟ้าบีทีเอส สายสุขุมวิท"
+      },
+      "shortName": {
+        "en": "BTS Sukhumvit",
+        "th": "BTS สุขุมวิท"
+      },
+      "color": "#7CC242",
+      "textColor": "#0A0A0A",
+      "stations": [
+        "N8",
+        "N7",
+        "N5",
+        "N4",
+        "N3",
+        "N2",
+        "N1",
+        "CEN-SUK",
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "avgMinutesBetweenStations": 2,
+      "segmentMinutes": {},
+      "fareGroup": "bts-main"
+    },
+    {
+      "id": "bts-silom",
+      "operatorId": "bts",
+      "name": {
+        "en": "BTS Silom Line",
+        "th": "รถไฟฟ้าบีทีเอส สายสีลม"
+      },
+      "shortName": {
+        "en": "BTS Silom",
+        "th": "BTS สีลม"
+      },
+      "color": "#0B7A45",
+      "textColor": "#FFFFFF",
+      "stations": [
+        "W1",
+        "CEN-SIL",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "avgMinutesBetweenStations": 2,
+      "segmentMinutes": {},
+      "fareGroup": "bts-main"
+    },
+    {
+      "id": "mrt-blue",
+      "operatorId": "mrt",
+      "name": {
+        "en": "MRT Blue Line",
+        "th": "รถไฟฟ้ามหานคร สายสีน้ำเงิน"
+      },
+      "shortName": {
+        "en": "MRT Blue",
+        "th": "MRT สีน้ำเงิน"
+      },
+      "color": "#2E6BD6",
+      "textColor": "#FFFFFF",
+      "stations": [
+        "BL13",
+        "BL14",
+        "BL15",
+        "BL16",
+        "BL17",
+        "BL18",
+        "BL19",
+        "BL20",
+        "BL21",
+        "BL22",
+        "BL23",
+        "BL24",
+        "BL25",
+        "BL26",
+        "BL27",
+        "BL28"
+      ],
+      "avgMinutesBetweenStations": 2.3,
+      "segmentMinutes": {},
+      "fareGroup": "mrt-blue"
+    },
+    {
+      "id": "arl",
+      "operatorId": "arl",
+      "name": {
+        "en": "Airport Rail Link",
+        "th": "แอร์พอร์ต เรล ลิงก์"
+      },
+      "shortName": {
+        "en": "Airport Rail Link",
+        "th": "แอร์พอร์ต ลิงก์"
+      },
+      "color": "#C8344F",
+      "textColor": "#FFFFFF",
+      "stations": [
+        "A8",
+        "A7",
+        "A6",
+        "A5",
+        "A4",
+        "A3",
+        "A2",
+        "A1"
+      ],
+      "avgMinutesBetweenStations": 4,
+      "segmentMinutes": {
+        "A8-A7": 2,
+        "A7-A6": 3,
+        "A6-A5": 4,
+        "A5-A4": 4,
+        "A4-A3": 4,
+        "A3-A2": 4,
+        "A2-A1": 5
+      },
+      "fareGroup": "arl"
+    }
+  ],
+  "stations": [
+    {
+      "id": "N8",
+      "lineId": "bts-sukhumvit",
+      "code": "N8",
+      "name": {
+        "en": "Mo Chit",
+        "th": "หมอชิต"
+      },
+      "lat": 13.8026,
+      "lng": 100.5538,
+      "aliases": [
+        "Chatuchak Market",
+        "JJ Market",
+        "จตุจักร"
+      ],
+      "complexId": "mo-chit"
+    },
+    {
+      "id": "N7",
+      "lineId": "bts-sukhumvit",
+      "code": "N7",
+      "name": {
+        "en": "Saphan Khwai",
+        "th": "สะพานควาย"
+      },
+      "lat": 13.7939,
+      "lng": 100.5497,
+      "aliases": []
+    },
+    {
+      "id": "N5",
+      "lineId": "bts-sukhumvit",
+      "code": "N5",
+      "name": {
+        "en": "Ari",
+        "th": "อารีย์"
+      },
+      "lat": 13.7797,
+      "lng": 100.5446,
+      "aliases": []
+    },
+    {
+      "id": "N4",
+      "lineId": "bts-sukhumvit",
+      "code": "N4",
+      "name": {
+        "en": "Sanam Pao",
+        "th": "สนามเป้า"
+      },
+      "lat": 13.7726,
+      "lng": 100.542,
+      "aliases": []
+    },
+    {
+      "id": "N3",
+      "lineId": "bts-sukhumvit",
+      "code": "N3",
+      "name": {
+        "en": "Victory Monument",
+        "th": "อนุสาวรีย์ชัยสมรภูมิ"
+      },
+      "lat": 13.7628,
+      "lng": 100.5372,
+      "aliases": []
+    },
+    {
+      "id": "N2",
+      "lineId": "bts-sukhumvit",
+      "code": "N2",
+      "name": {
+        "en": "Phaya Thai",
+        "th": "พญาไท"
+      },
+      "lat": 13.7568,
+      "lng": 100.5339,
+      "aliases": [
+        "Phayathai"
+      ],
+      "complexId": "phaya-thai"
+    },
+    {
+      "id": "N1",
+      "lineId": "bts-sukhumvit",
+      "code": "N1",
+      "name": {
+        "en": "Ratchathewi",
+        "th": "ราชเทวี"
+      },
+      "lat": 13.7518,
+      "lng": 100.5315,
+      "aliases": []
+    },
+    {
+      "id": "CEN-SUK",
+      "lineId": "bts-sukhumvit",
+      "code": "CEN",
+      "name": {
+        "en": "Siam",
+        "th": "สยาม"
+      },
+      "lat": 13.7456,
+      "lng": 100.5341,
+      "aliases": [
+        "Siam Paragon",
+        "Siam Square"
+      ],
+      "complexId": "siam"
+    },
+    {
+      "id": "E1",
+      "lineId": "bts-sukhumvit",
+      "code": "E1",
+      "name": {
+        "en": "Chit Lom",
+        "th": "ชิดลม"
+      },
+      "lat": 13.7441,
+      "lng": 100.543,
+      "aliases": []
+    },
+    {
+      "id": "E2",
+      "lineId": "bts-sukhumvit",
+      "code": "E2",
+      "name": {
+        "en": "Phloen Chit",
+        "th": "เพลินจิต"
+      },
+      "lat": 13.743,
+      "lng": 100.549,
+      "aliases": []
+    },
+    {
+      "id": "E3",
+      "lineId": "bts-sukhumvit",
+      "code": "E3",
+      "name": {
+        "en": "Nana",
+        "th": "นานา"
+      },
+      "lat": 13.7405,
+      "lng": 100.5554,
+      "aliases": []
+    },
+    {
+      "id": "E4",
+      "lineId": "bts-sukhumvit",
+      "code": "E4",
+      "name": {
+        "en": "Asok",
+        "th": "อโศก"
+      },
+      "lat": 13.737,
+      "lng": 100.5603,
+      "aliases": [
+        "Terminal 21",
+        "Asoke"
+      ],
+      "complexId": "asok"
+    },
+    {
+      "id": "E5",
+      "lineId": "bts-sukhumvit",
+      "code": "E5",
+      "name": {
+        "en": "Phrom Phong",
+        "th": "พร้อมพงษ์"
+      },
+      "lat": 13.7305,
+      "lng": 100.5697,
+      "aliases": [
+        "EmQuartier",
+        "Emporium"
+      ]
+    },
+    {
+      "id": "E6",
+      "lineId": "bts-sukhumvit",
+      "code": "E6",
+      "name": {
+        "en": "Thong Lo",
+        "th": "ทองหล่อ"
+      },
+      "lat": 13.7243,
+      "lng": 100.5784,
+      "aliases": []
+    },
+    {
+      "id": "E7",
+      "lineId": "bts-sukhumvit",
+      "code": "E7",
+      "name": {
+        "en": "Ekkamai",
+        "th": "เอกมัย"
+      },
+      "lat": 13.7194,
+      "lng": 100.585,
+      "aliases": []
+    },
+    {
+      "id": "E8",
+      "lineId": "bts-sukhumvit",
+      "code": "E8",
+      "name": {
+        "en": "Phra Khanong",
+        "th": "พระโขนง"
+      },
+      "lat": 13.7152,
+      "lng": 100.5917,
+      "aliases": []
+    },
+    {
+      "id": "E9",
+      "lineId": "bts-sukhumvit",
+      "code": "E9",
+      "name": {
+        "en": "On Nut",
+        "th": "อ่อนนุช"
+      },
+      "lat": 13.7056,
+      "lng": 100.6011,
+      "aliases": []
+    },
+    {
+      "id": "W1",
+      "lineId": "bts-silom",
+      "code": "W1",
+      "name": {
+        "en": "National Stadium",
+        "th": "สนามกีฬาแห่งชาติ"
+      },
+      "lat": 13.7464,
+      "lng": 100.529,
+      "aliases": [
+        "MBK",
+        "MBK Center"
+      ]
+    },
+    {
+      "id": "CEN-SIL",
+      "lineId": "bts-silom",
+      "code": "CEN",
+      "name": {
+        "en": "Siam",
+        "th": "สยาม"
+      },
+      "lat": 13.7456,
+      "lng": 100.5341,
+      "aliases": [
+        "Siam Paragon",
+        "Siam Square"
+      ],
+      "complexId": "siam"
+    },
+    {
+      "id": "S1",
+      "lineId": "bts-silom",
+      "code": "S1",
+      "name": {
+        "en": "Ratchadamri",
+        "th": "ราชดำริ"
+      },
+      "lat": 13.7393,
+      "lng": 100.5393,
+      "aliases": []
+    },
+    {
+      "id": "S2",
+      "lineId": "bts-silom",
+      "code": "S2",
+      "name": {
+        "en": "Sala Daeng",
+        "th": "ศาลาแดง"
+      },
+      "lat": 13.7286,
+      "lng": 100.5343,
+      "aliases": [],
+      "complexId": "sala-daeng"
+    },
+    {
+      "id": "S3",
+      "lineId": "bts-silom",
+      "code": "S3",
+      "name": {
+        "en": "Chong Nonsi",
+        "th": "ช่องนนทรี"
+      },
+      "lat": 13.7237,
+      "lng": 100.5293,
+      "aliases": []
+    },
+    {
+      "id": "BL13",
+      "lineId": "mrt-blue",
+      "code": "BL13",
+      "name": {
+        "en": "Chatuchak Park",
+        "th": "สวนจตุจักร"
+      },
+      "lat": 13.803,
+      "lng": 100.5537,
+      "aliases": [
+        "Chatuchak Market",
+        "JJ Market",
+        "จตุจักร"
+      ],
+      "complexId": "mo-chit",
+      "underground": true
+    },
+    {
+      "id": "BL14",
+      "lineId": "mrt-blue",
+      "code": "BL14",
+      "name": {
+        "en": "Phahon Yothin",
+        "th": "พหลโยธิน"
+      },
+      "lat": 13.8136,
+      "lng": 100.5616,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL15",
+      "lineId": "mrt-blue",
+      "code": "BL15",
+      "name": {
+        "en": "Lat Phrao",
+        "th": "ลาดพร้าว"
+      },
+      "lat": 13.8063,
+      "lng": 100.5733,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL16",
+      "lineId": "mrt-blue",
+      "code": "BL16",
+      "name": {
+        "en": "Ratchadaphisek",
+        "th": "รัชดาภิเษก"
+      },
+      "lat": 13.799,
+      "lng": 100.5743,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL17",
+      "lineId": "mrt-blue",
+      "code": "BL17",
+      "name": {
+        "en": "Sutthisan",
+        "th": "สุทธิสาร"
+      },
+      "lat": 13.7896,
+      "lng": 100.5741,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL18",
+      "lineId": "mrt-blue",
+      "code": "BL18",
+      "name": {
+        "en": "Huai Khwang",
+        "th": "ห้วยขวาง"
+      },
+      "lat": 13.7785,
+      "lng": 100.5735,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL19",
+      "lineId": "mrt-blue",
+      "code": "BL19",
+      "name": {
+        "en": "Thailand Cultural Centre",
+        "th": "ศูนย์วัฒนธรรมแห่งประเทศไทย"
+      },
+      "lat": 13.766,
+      "lng": 100.5701,
+      "aliases": [
+        "Esplanade"
+      ],
+      "underground": true
+    },
+    {
+      "id": "BL20",
+      "lineId": "mrt-blue",
+      "code": "BL20",
+      "name": {
+        "en": "Phra Ram 9",
+        "th": "พระราม 9"
+      },
+      "lat": 13.7575,
+      "lng": 100.5651,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL21",
+      "lineId": "mrt-blue",
+      "code": "BL21",
+      "name": {
+        "en": "Phetchaburi",
+        "th": "เพชรบุรี"
+      },
+      "lat": 13.7487,
+      "lng": 100.5633,
+      "aliases": [
+        "Makkasan"
+      ],
+      "complexId": "makkasan",
+      "underground": true
+    },
+    {
+      "id": "BL22",
+      "lineId": "mrt-blue",
+      "code": "BL22",
+      "name": {
+        "en": "Sukhumvit",
+        "th": "สุขุมวิท"
+      },
+      "lat": 13.738,
+      "lng": 100.5612,
+      "aliases": [
+        "Terminal 21",
+        "Asoke"
+      ],
+      "complexId": "asok",
+      "underground": true
+    },
+    {
+      "id": "BL23",
+      "lineId": "mrt-blue",
+      "code": "BL23",
+      "name": {
+        "en": "Queen Sirikit National Convention Centre",
+        "th": "ศูนย์การประชุมแห่งชาติสิริกิติ์"
+      },
+      "lat": 13.7231,
+      "lng": 100.5598,
+      "aliases": [
+        "QSNCC",
+        "Benjakitti Park"
+      ],
+      "underground": true
+    },
+    {
+      "id": "BL24",
+      "lineId": "mrt-blue",
+      "code": "BL24",
+      "name": {
+        "en": "Khlong Toei",
+        "th": "คลองเตย"
+      },
+      "lat": 13.7222,
+      "lng": 100.5537,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL25",
+      "lineId": "mrt-blue",
+      "code": "BL25",
+      "name": {
+        "en": "Lumphini",
+        "th": "ลุมพินี"
+      },
+      "lat": 13.7255,
+      "lng": 100.5455,
+      "aliases": [
+        "Lumpini Park"
+      ],
+      "underground": true
+    },
+    {
+      "id": "BL26",
+      "lineId": "mrt-blue",
+      "code": "BL26",
+      "name": {
+        "en": "Silom",
+        "th": "สีลม"
+      },
+      "lat": 13.7293,
+      "lng": 100.5367,
+      "aliases": [],
+      "complexId": "sala-daeng",
+      "underground": true
+    },
+    {
+      "id": "BL27",
+      "lineId": "mrt-blue",
+      "code": "BL27",
+      "name": {
+        "en": "Sam Yan",
+        "th": "สามย่าน"
+      },
+      "lat": 13.7325,
+      "lng": 100.5294,
+      "aliases": [],
+      "underground": true
+    },
+    {
+      "id": "BL28",
+      "lineId": "mrt-blue",
+      "code": "BL28",
+      "name": {
+        "en": "Hua Lamphong",
+        "th": "หัวลำโพง"
+      },
+      "lat": 13.7377,
+      "lng": 100.517,
+      "aliases": [
+        "Hua Lamphong railway station",
+        "Bangkok railway station"
+      ],
+      "underground": true
+    },
+    {
+      "id": "A8",
+      "lineId": "arl",
+      "code": "A8",
+      "name": {
+        "en": "Phaya Thai",
+        "th": "พญาไท"
+      },
+      "lat": 13.7566,
+      "lng": 100.5349,
+      "aliases": [
+        "Phayathai",
+        "Airport Link City Terminal"
+      ],
+      "complexId": "phaya-thai"
+    },
+    {
+      "id": "A7",
+      "lineId": "arl",
+      "code": "A7",
+      "name": {
+        "en": "Ratchaprarop",
+        "th": "ราชปรารภ"
+      },
+      "lat": 13.7551,
+      "lng": 100.5418,
+      "aliases": []
+    },
+    {
+      "id": "A6",
+      "lineId": "arl",
+      "code": "A6",
+      "name": {
+        "en": "Makkasan",
+        "th": "มักกะสัน"
+      },
+      "lat": 13.7509,
+      "lng": 100.5613,
+      "aliases": [
+        "Makkasan City Air Terminal"
+      ],
+      "complexId": "makkasan"
+    },
+    {
+      "id": "A5",
+      "lineId": "arl",
+      "code": "A5",
+      "name": {
+        "en": "Ramkhamhaeng",
+        "th": "รามคำแหง"
+      },
+      "lat": 13.743,
+      "lng": 100.6005,
+      "aliases": []
+    },
+    {
+      "id": "A4",
+      "lineId": "arl",
+      "code": "A4",
+      "name": {
+        "en": "Hua Mak",
+        "th": "หัวหมาก"
+      },
+      "lat": 13.7379,
+      "lng": 100.6455,
+      "aliases": []
+    },
+    {
+      "id": "A3",
+      "lineId": "arl",
+      "code": "A3",
+      "name": {
+        "en": "Ban Thap Chang",
+        "th": "บ้านทับช้าง"
+      },
+      "lat": 13.7327,
+      "lng": 100.6913,
+      "aliases": []
+    },
+    {
+      "id": "A2",
+      "lineId": "arl",
+      "code": "A2",
+      "name": {
+        "en": "Lat Krabang",
+        "th": "ลาดกระบัง"
+      },
+      "lat": 13.7277,
+      "lng": 100.7486,
+      "aliases": []
+    },
+    {
+      "id": "A1",
+      "lineId": "arl",
+      "code": "A1",
+      "name": {
+        "en": "Suvarnabhumi",
+        "th": "สุวรรณภูมิ"
+      },
+      "lat": 13.6981,
+      "lng": 100.7522,
+      "aliases": [
+        "Airport",
+        "Suvarnabhumi Airport",
+        "BKK",
+        "สนามบิน",
+        "สนามบินสุวรรณภูมิ"
+      ]
+    }
+  ],
+  "complexes": [
+    {
+      "id": "mo-chit",
+      "name": {
+        "en": "Mo Chit / Chatuchak Park",
+        "th": "หมอชิต / สวนจตุจักร"
+      },
+      "stationIds": [
+        "N8",
+        "BL13"
+      ]
+    },
+    {
+      "id": "phaya-thai",
+      "name": {
+        "en": "Phaya Thai",
+        "th": "พญาไท"
+      },
+      "stationIds": [
+        "N2",
+        "A8"
+      ]
+    },
+    {
+      "id": "siam",
+      "name": {
+        "en": "Siam",
+        "th": "สยาม"
+      },
+      "stationIds": [
+        "CEN-SUK",
+        "CEN-SIL"
+      ]
+    },
+    {
+      "id": "asok",
+      "name": {
+        "en": "Asok / Sukhumvit",
+        "th": "อโศก / สุขุมวิท"
+      },
+      "stationIds": [
+        "E4",
+        "BL22"
+      ]
+    },
+    {
+      "id": "sala-daeng",
+      "name": {
+        "en": "Sala Daeng / Silom",
+        "th": "ศาลาแดง / สีลม"
+      },
+      "stationIds": [
+        "S2",
+        "BL26"
+      ]
+    },
+    {
+      "id": "makkasan",
+      "name": {
+        "en": "Makkasan / Phetchaburi",
+        "th": "มักกะสัน / เพชรบุรี"
+      },
+      "stationIds": [
+        "A6",
+        "BL21"
+      ]
+    }
+  ],
+  "transfers": [
+    {
+      "from": "N8",
+      "to": "BL13",
+      "walkMinutes": 5,
+      "sameFareSystem": false
+    },
+    {
+      "from": "N2",
+      "to": "A8",
+      "walkMinutes": 5,
+      "sameFareSystem": false
+    },
+    {
+      "from": "CEN-SUK",
+      "to": "CEN-SIL",
+      "walkMinutes": 1,
+      "sameFareSystem": true
+    },
+    {
+      "from": "E4",
+      "to": "BL22",
+      "walkMinutes": 4,
+      "sameFareSystem": false
+    },
+    {
+      "from": "S2",
+      "to": "BL26",
+      "walkMinutes": 4,
+      "sameFareSystem": false
+    },
+    {
+      "from": "A6",
+      "to": "BL21",
+      "walkMinutes": 6,
+      "sameFareSystem": false
+    }
+  ]
+}

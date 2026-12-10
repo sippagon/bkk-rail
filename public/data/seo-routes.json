@@ -1,0 +1,60 @@
+{
+  "routes": [
+    {
+      "from": "mo-chit",
+      "to": "A1"
+    },
+    {
+      "from": "siam",
+      "to": "A1"
+    },
+    {
+      "from": "asok",
+      "to": "A1"
+    },
+    {
+      "from": "phaya-thai",
+      "to": "A1"
+    },
+    {
+      "from": "makkasan",
+      "to": "A1"
+    },
+    {
+      "from": "siam",
+      "to": "mo-chit"
+    },
+    {
+      "from": "siam",
+      "to": "asok"
+    },
+    {
+      "from": "asok",
+      "to": "mo-chit"
+    },
+    {
+      "from": "BL28",
+      "to": "A1"
+    },
+    {
+      "from": "BL28",
+      "to": "siam"
+    },
+    {
+      "from": "sala-daeng",
+      "to": "A1"
+    },
+    {
+      "from": "W1",
+      "to": "asok"
+    },
+    {
+      "from": "E9",
+      "to": "siam"
+    },
+    {
+      "from": "mo-chit",
+      "to": "BL28"
+    }
+  ]
+}

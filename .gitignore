@@ -1,0 +1,50 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js / build output
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# tests
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# env (keep the example)
+.env*
+!.env.example
+
+# hosting adapters
+.vercel/
+.wrangler/
+.open-next/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# local Claude settings
+.claude/settings.local.json
+
+# copied from node_modules at build time
+public/vendor/
+
+# raw Overpass download from build-geometry --fetch
+osm-export.json

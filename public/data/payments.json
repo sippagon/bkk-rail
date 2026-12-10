@@ -1,0 +1,77 @@
+{
+  "methods": [
+    {
+      "id": "cash",
+      "name": {
+        "en": "Cash",
+        "th": "เงินสด"
+      },
+      "note": {
+        "en": "Single-journey ticket or token",
+        "th": "บัตร/เหรียญโดยสารเที่ยวเดียว"
+      },
+      "tap": false
+    },
+    {
+      "id": "rabbit",
+      "name": {
+        "en": "Rabbit card",
+        "th": "บัตรแรบบิท"
+      },
+      "tap": true
+    },
+    {
+      "id": "emv",
+      "name": {
+        "en": "Credit / debit tap",
+        "th": "แตะบัตรเครดิต/เดบิต"
+      },
+      "tap": true
+    },
+    {
+      "id": "mangmoom",
+      "name": {
+        "en": "Mangmoom card",
+        "th": "บัตรแมงมุม"
+      },
+      "tap": true
+    }
+  ],
+  "acceptance": [
+    {
+      "lineIds": [
+        "bts-sukhumvit",
+        "bts-silom"
+      ],
+      "methods": [
+        "cash",
+        "rabbit"
+      ],
+      "effectiveFrom": "2026-01-01",
+      "source": "TO VERIFY: https://www.bts.co.th/"
+    },
+    {
+      "lineIds": [
+        "arl"
+      ],
+      "methods": [
+        "cash",
+        "emv"
+      ],
+      "effectiveFrom": "2025-11-08",
+      "source": "TO VERIFY: https://www.srtet.co.th/"
+    },
+    {
+      "lineIds": [
+        "mrt-blue"
+      ],
+      "methods": [
+        "cash",
+        "emv",
+        "mangmoom"
+      ],
+      "effectiveFrom": "2026-06-01",
+      "source": "TO VERIFY: https://metro.bemplc.co.th/"
+    }
+  ]
+}

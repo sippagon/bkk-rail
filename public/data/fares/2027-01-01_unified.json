@@ -1,0 +1,137 @@
+{
+  "id": "unified-2027",
+  "name": {
+    "en": "Unified fare",
+    "th": "ค่าโดยสารร่วม"
+  },
+  "effectiveFrom": "2027-01-01",
+  "effectiveTo": null,
+  "source": "PLACEHOLDER: not a real fare. Replace from the official announcement (spec §13.1).",
+  "placeholder": true,
+  "riderTypes": [
+    "standard",
+    "student",
+    "senior"
+  ],
+  "products": [
+    {
+      "fareGroup": "bts-main",
+      "rule": {
+        "type": "stationCountTable",
+        "table": [
+          17,
+          17,
+          20,
+          23,
+          26,
+          30,
+          33,
+          37,
+          40,
+          43,
+          45
+        ],
+        "maxFare": 45
+      }
+    },
+    {
+      "fareGroup": "mrt-blue",
+      "rule": {
+        "type": "stationCountTable",
+        "table": [
+          17,
+          17,
+          20,
+          23,
+          26,
+          30,
+          33,
+          37,
+          40,
+          43,
+          45
+        ],
+        "maxFare": 45
+      }
+    },
+    {
+      "fareGroup": "arl",
+      "rule": {
+        "type": "odMatrix",
+        "matrix": {
+          "A8-A7": 21,
+          "A8-A6": 25,
+          "A8-A5": 29,
+          "A8-A4": 33,
+          "A8-A3": 37,
+          "A8-A2": 41,
+          "A8-A1": 45,
+          "A7-A6": 21,
+          "A7-A5": 25,
+          "A7-A4": 29,
+          "A7-A3": 33,
+          "A7-A2": 37,
+          "A7-A1": 41,
+          "A6-A5": 21,
+          "A6-A4": 25,
+          "A6-A3": 29,
+          "A6-A2": 33,
+          "A6-A1": 37,
+          "A5-A4": 21,
+          "A5-A3": 25,
+          "A5-A2": 29,
+          "A5-A1": 33,
+          "A4-A3": 21,
+          "A4-A2": 25,
+          "A4-A1": 29,
+          "A3-A2": 21,
+          "A3-A1": 25,
+          "A2-A1": 21
+        }
+      }
+    }
+  ],
+  "riderAdjustments": {
+    "student": [
+      {
+        "fareGroups": [
+          "*"
+        ],
+        "type": "percentOff",
+        "value": 10,
+        "requires": {
+          "en": "Student card",
+          "th": "บัตรนักเรียน"
+        }
+      }
+    ],
+    "senior": [
+      {
+        "fareGroups": [
+          "*"
+        ],
+        "type": "percentOff",
+        "value": 50,
+        "requires": {
+          "en": "Senior card or Thai ID (60+)",
+          "th": "บัตรผู้สูงอายุหรือบัตรประชาชน (60 ปีขึ้นไป)"
+        }
+      }
+    ]
+  },
+  "tripRules": [
+    {
+      "type": "noEntryFeeOnTransfer",
+      "fareGroups": [
+        "bts-main"
+      ]
+    },
+    {
+      "type": "tripCap",
+      "amount": 45,
+      "appliesTo": [
+        "*"
+      ]
+    }
+  ]
+}
